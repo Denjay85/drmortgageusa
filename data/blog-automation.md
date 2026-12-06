@@ -115,7 +115,7 @@ If a prior run staged a complete draft but failed before publication:
 76. ✅ Expired mortgage preapprovals in Florida, what to refresh before shopping again (published 2026-11-14)
 77. ✅ Mortgage servicing transfers in Florida, verifying where your next payment goes (published 2026-11-17)
 78. ✅ Mortgage PMI removal in Florida, original value versus a new appraisal (published 2026-11-20)
-79. ☐ Closing Disclosure payment went up in Orlando, how to trace which estimate changed
+79. ☐ Closing Disclosure payment went up in Orlando, how to trace which estimate changed (release staged 2026-12-05; public verification pending)
 80. ☐ Mortgage payoff quote vs principal balance in Florida, what to check before selling
 81. ☐ Refinance break-even in Florida, how to compare closing costs and time in the home
 82. ☐ Orlando condo dues vs reserves, what the budget can tell a buyer before the offer
