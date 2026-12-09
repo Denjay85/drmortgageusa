@@ -19,3 +19,12 @@
 - `PYTHONDONTWRITEBYTECODE=1 uv run --no-project --python 3.11 --with-requirements requirements.txt python3 -m unittest discover -s tests -p 'test_*.py'`: exit 0, 120 run, 12 skipped.
 - `node --test tests/*.test.cjs`: exit 0, 64 passed, 0 skipped. `npm --prefix site test`: build succeeded, exit 0, 18 passed, 0 skipped. Restored 45 tracked and removed 12 untracked site build outputs, all proven same-run by empty site diff before build. No lockfile or dependency changes. `git diff --check` passed.
 - Exact release allowlist: `blog_posts/mortgage-payoff-vs-principal-balance-florida.html`, `blog_posts/index.html`, `sitemap.xml`, `data/blog-drafts/2026-12-08-mortgage-payoff-vs-principal-balance-florida.html`, this companion proof and `data/blog-automation.md`. Queue stays unchecked, pending live verification.
+
+## Live readback at 19:33:01 EST, December 8, 2026
+
+- Exact approved standalone push advanced GitHub `main` from `3d169264db1582abec04e0b2cc9a4d414688fc05` to `17cd889aa67f029cd166d0fe1cadf2fc3894ab31`, changing only the six paths above. Local HEAD, fetched `origin/main`, and independently read remote `refs/heads/main` matched; worktree clean.
+- Article HTTP 200 on the fourth bounded propagation attempt; the first three returned 404. Exact title: `Mortgage Payoff vs. Balance in Florida | Dr.MortgageUSA Blog`. Exact canonical: `https://drmortgageusa.com/blog/mortgage-payoff-vs-principal-balance-florida`. Live article prose HTML and BlogPosting match the committed source. Public wrapper SHA-256: `cd2714531504540f50a3bfa27ff497b6c925c02f3036c61ffb2fe32281b5acb2`.
+- Cache-busted `/api/blog` HTTP 200, 94 posts. Exactly one matching entry: title `Mortgage Payoff vs. Balance in Florida`; URL `/blog/mortgage-payoff-vs-principal-balance-florida`; category `Buying`; date `2026-12-08`; exact 158-character description matches the source metadata.
+- Playwright/Chrome rendered `/blog` HTTP 200. Exactly one matching article card with visible h2 `Mortgage Payoff vs. Balance in Florida` and visible href `/blog/mortgage-payoff-vs-principal-balance-florida`. The browser also fetched the archive API successfully.
+- `/sitemap.xml` HTTP 200, one exact canonical entry with `lastmod` `2026-12-08`.
+- Only after these readbacks, item 80 was marked published in both queue files; item 81 remains unchecked. No optional indexing notifications submitted: no supported IndexNow script found, ordinary BlogPosting is outside the Google Indexing API scope, and the published sitemap was verified. No repeat article push.
