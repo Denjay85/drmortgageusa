@@ -117,7 +117,7 @@ If a prior run staged a complete draft but failed before publication:
 78. ✅ Mortgage PMI removal in Florida, original value versus a new appraisal (published 2026-11-20)
 79. ✅ Closing Disclosure payment went up in Orlando, how to trace which estimate changed (published and live-verified 2026-12-05)
 80. ✅ Mortgage payoff quote vs principal balance in Florida, what to check before selling (published and live-verified 2026-12-08)
-81. ☐ Refinance break-even in Florida, how to compare closing costs and time in the home (staged 2026-12-11; pending live verification)
+81. ✅ Refinance break-even in Florida, how to compare closing costs and time in the home (published and live-verified 2026-12-11)
 82. ☐ Orlando condo dues vs reserves, what the budget can tell a buyer before the offer
 83. ☐ Buying an Orlando resale home with leased solar panels, documents to collect before underwriting
 
