@@ -67,7 +67,7 @@ export default function AboutPage() {
               <h3 id="about-verification-title">You should know exactly who you are working with.</h3>
               <p>
                 DR. Mortgage USA is the name of my educational brand. I originate
-                mortgage loans through Home 1st Lending, LLC, company NMLS #1418,
+                mortgage loans through Home1st Lending, LLC, company NMLS #1418,
                 under my individual NMLS #2018381.
               </p>
               <p>DR. Mortgage USA is my professional brand and educational website, not a separate lender or mortgage company and not Dr. Mortgage, LLC.</p>

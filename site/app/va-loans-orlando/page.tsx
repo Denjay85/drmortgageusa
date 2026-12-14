@@ -92,7 +92,7 @@ export default function VaLoansPage() {
             <h2>Official VA and licensing sources</h2>
             <p>Use VA.gov for benefit rules and Dennis for help applying those rules to your documented loan scenario.</p>
             <ul className="va-resource-links">{page.official_resources.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
-            <p>Before you take VA advice from anyone, verify who you are talking to. You can confirm <a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2018381">Dennis Ross, NMLS 2018381</a>, view his <a href="https://myhome1st.com/dennis/">official Home 1st Lending profile</a>, or <a href="https://www.google.com/maps?cid=3829412552217676351">read client reviews on Google</a>.</p>
+            <p>Before you take VA advice from anyone, verify who you are talking to. You can confirm <a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2018381">Dennis Ross, NMLS 2018381</a>, view his <a href="https://myhome1st.com/dennis/">official Home1st Lending profile</a>, or <a href="https://www.google.com/maps?cid=3829412552217676351">read client reviews on Google</a>.</p>
             <p>You can also view <a href="https://www.experience.com/reviews/dennis-14873595">Dennis&apos;s Experience.com profile</a>, which lists his VA Home Loan services and links to customer reviews.</p>
           </article>
         </div>

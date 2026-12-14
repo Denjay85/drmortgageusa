@@ -172,7 +172,7 @@ export default function Home() {
               </svg>{" "}
               Mortgage rate trends
             </h2>
-            <span id="asof"></span>
+            <span id="asof" aria-live="polite"></span>
             <button className="watch" id="watch">
               <svg
                 aria-hidden="true"
@@ -197,10 +197,13 @@ export default function Home() {
           <div className="indices" id="indices"></div>
           <div className="marketnote">
             <span>
-              Change since the previous business day ·{" "}
+              National averages from{" "}
               <a href="https://www.mortgagenewsdaily.com/mortgage-rates/mnd">
                 Mortgage News Daily ↗
-              </a>
+              </a>{" "}
+              · Change since the previous report in basis points (bps).
+              <br />
+              Mortgage News Daily publishes these averages without APRs. Home1st Lending quotes are separate.
             </span>
             <a href="/contact">
               Ask me for a rate and APR{" "}

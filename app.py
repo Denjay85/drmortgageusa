@@ -1444,6 +1444,8 @@ def _current_mnd_snapshot():
 
     try:
         snapshot = fetch_mnd_snapshot()
+        if cached and snapshot_is_fresh(cached) and snapshot['as_of'] < cached['as_of']:
+            return cached, True
         _mnd_rate_cache['snapshot'] = snapshot
         _mnd_rate_cache['fetched_at'] = now
         return snapshot, False
@@ -1473,6 +1475,8 @@ def mortgage_rates_api():
             'verified': True,
             'cached': cached,
             'rates': {} if request.args.get('trends') else rates,
+            'changesBps': {MND_RATE_LABELS[k]: v for k, v in snapshot.get('changesBps', {}).items()
+                           if k in MND_RATE_LABELS},
             'directions': {MND_RATE_LABELS[k]: v for k, v in snapshot.get('directions', {}).items()
                            if k in MND_RATE_LABELS},
             'asOf': as_of,

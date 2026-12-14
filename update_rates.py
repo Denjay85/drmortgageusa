@@ -6,6 +6,7 @@ Runs daily at 10am EST via scheduled deployment
 """
 
 import re
+from html import unescape
 import requests
 from datetime import datetime, timezone
 import pytz
@@ -48,6 +49,7 @@ def parse_mnd_snapshot(document):
 
     rates = {}
     directions = {}
+    changes = {}
     for key, (path, label) in MND_PRODUCT_ROWS.items():
         row = re.search(
             rf'<a[^>]+href=["\']{re.escape(path)}["\'][^>]*>'
@@ -63,9 +65,18 @@ def parse_mnd_snapshot(document):
         if not 2.0 <= value <= 15.0:
             raise ValueError(f'MND returned an implausible value for {label}')
         rates[key] = f'{value:.2f}'
-        change = re.search(r'\brate-(up|down|unchanged)\b', daily_table[row.end():].split('</tr>')[0])
-        if change:
-            directions[key] = change.group(1)
+        # The first cell after points is the daily change. Never use a later comparison.
+        cells = re.findall(r'<td\b([^>]*)>(.*?)</td>', daily_table[row.end():].split('</tr>', 1)[0], re.I | re.S)
+        if len(cells) >= 2 and re.search(r'\bchange\b', cells[1][0]):
+            daily = unescape(re.sub(r'<[^>]*>', '', cells[1][1])).strip().replace('−', '-')
+            if re.fullmatch(r'[+-]?\d{1,2}\.\d{1,2}%', daily):
+                bp = round(float(daily[:-1]) * 100)
+                changes[key] = bp
+                directions[key] = 'down' if bp < 0 else 'up' if bp > 0 else 'unchanged'
+            else:
+                icon = re.search(r'\brate-(up|down|unchanged)\b', cells[1][1])
+                if icon:
+                    directions[key] = icon.group(1)
 
     raw_date = header.group(1)
     date_format = '%m/%d/%Y' if len(raw_date.rsplit('/', 1)[-1]) == 4 else '%m/%d/%y'
@@ -73,6 +84,7 @@ def parse_mnd_snapshot(document):
     return {
         'rates': rates,
         'directions': directions,
+        'changesBps': changes,
         'as_of': as_of_date.isoformat(),
         'source': 'Mortgage News Daily',
         'source_url': MND_URL,
@@ -86,14 +98,14 @@ def snapshot_is_fresh(snapshot, now=None, max_age_days=4):
     today = (now or datetime.now(timezone.utc)).date()
     as_of = datetime.strptime(snapshot['as_of'], '%Y-%m-%d').date()
     age = (today - as_of).days
-    return -1 <= age <= max_age_days
+    return 0 <= age <= max_age_days
 
 
 def fetch_mnd_snapshot():
     """Fetch the current dated daily index directly from MND."""
     response = requests.get(
         MND_URL,
-        timeout=20,
+        timeout=8,
         headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",

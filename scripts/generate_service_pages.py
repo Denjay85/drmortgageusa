@@ -459,7 +459,7 @@ def page_json(page: dict) -> str:
     home1st = {
         "@type": "Organization",
         "@id": "https://myhome1st.com/#organization",
-        "name": "Home 1st Lending, LLC",
+        "name": "Home1st Lending, LLC",
         "url": "https://myhome1st.com/",
         "identifier": {
             "@type": "PropertyValue",
@@ -482,8 +482,8 @@ def page_json(page: dict) -> str:
         "name": "DR. Mortgage USA",
         "alternateName": ["DrMortgageUSA", "Dennis Ross, Dr.MortgageUSA"],
         "url": "https://drmortgageusa.com/",
-        "description": "DR. Mortgage USA is the professional brand and educational website of Navy veteran Dennis Ross, individual NMLS 2018381, serving Greater Orlando and Florida through Home 1st Lending, LLC, company NMLS 1418. It is not a separate lender or mortgage company.",
-        "disambiguatingDescription": "The DR. Mortgage USA name on drmortgageusa.com identifies Dennis Ross and his Greater Orlando mortgage practice through Home 1st Lending, LLC; it does not identify Dr. Mortgage, LLC or another separately licensed mortgage company.",
+        "description": "DR. Mortgage USA is the professional brand and educational website of Navy veteran Dennis Ross, individual NMLS 2018381, serving Greater Orlando and Florida through Home1st Lending, LLC, company NMLS 1418. It is not a separate lender or mortgage company.",
+        "disambiguatingDescription": "The DR. Mortgage USA name on drmortgageusa.com identifies Dennis Ross and his Greater Orlando mortgage practice through Home1st Lending, LLC; it does not identify Dr. Mortgage, LLC or another separately licensed mortgage company.",
         "logo": {
             "@type": "ImageObject",
             "url": "https://drmortgageusa.com/media/logo.webp",
@@ -510,7 +510,7 @@ def page_json(page: dict) -> str:
         "alternateName": ["DR. Mortgage USA", "DrMortgageUSA"],
         "jobTitle": "Mortgage Loan Originator and Mortgage Broker",
         "description": "Navy veteran and Florida mortgage broker helping Greater Orlando veterans, buyers, and homeowners understand VA and other mortgage options.",
-        "disambiguatingDescription": "Dennis Ross, individual NMLS 2018381, is the Navy veteran behind the DR. Mortgage USA professional brand and website and originates mortgage loans through Home 1st Lending, LLC, company NMLS 1418.",
+        "disambiguatingDescription": "Dennis Ross, individual NMLS 2018381, is the Navy veteran behind the DR. Mortgage USA professional brand and website and originates mortgage loans through Home1st Lending, LLC, company NMLS 1418.",
         "url": "https://drmortgageusa.com/about",
         "image": "https://drmortgageusa.com/dennis-ross-headshot.png",
         "telephone": "+1-850-346-8514",
@@ -605,7 +605,7 @@ def render_page(page: dict) -> str:
             <h2>Official VA and licensing sources</h2>
             <p>Use VA.gov for benefit rules and Dennis for help applying those rules to your documented loan scenario.</p>
             {render_link_list(page['official_resources'], 'detail-list')}
-            <p class="source-note">Before you take VA advice from anyone, verify who you are talking to. You can confirm <a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2018381">Dennis Ross, NMLS 2018381</a>, view his <a href="https://myhome1st.com/dennis/">official Home 1st Lending profile</a>, or <a href="https://www.google.com/maps?cid=3829412552217676351">read client reviews on Google</a>.</p>
+            <p class="source-note">Before you take VA advice from anyone, verify who you are talking to. You can confirm <a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2018381">Dennis Ross, NMLS 2018381</a>, view his <a href="https://myhome1st.com/dennis/">official Home1st Lending profile</a>, or <a href="https://www.google.com/maps?cid=3829412552217676351">read client reviews on Google</a>.</p>
             <p class="source-note">You can also view <a href="https://www.experience.com/reviews/dennis-14873595">Dennis's Experience.com profile</a>, which lists his VA Home Loan services and links to customer reviews.</p>
           </article>
         </div>
@@ -779,7 +779,7 @@ def render_page(page: dict) -> str:
     <footer class="footer">
       <div class="container">
         <strong style="display: block; margin-bottom: 6px;">Dr.MortgageUSA | Dennis Ross | NMLS #2018381</strong>
-        <div>Licensed in Florida | Powered by Home 1st Lending, LLC NMLS #1418</div>
+        <div>Licensed in Florida | Powered by Home1st Lending, LLC NMLS #1418</div>
         <div>DR. Mortgage USA is Dennis Ross's professional brand and educational website, not a separate lender or mortgage company.</div>
         <div>1130 Business Center Dr, Suite 1000, Lake Mary, FL 32746</div>
         <div class="footer-links">
@@ -790,7 +790,7 @@ def render_page(page: dict) -> str:
           <a href="/dpa">DPA Programs</a>
           <a href="/heloc-calculator">HELOC Calculator</a>
           <a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2018381">Verify NMLS 2018381</a>
-          <a href="https://myhome1st.com/dennis/">Home 1st Profile</a>
+          <a href="https://myhome1st.com/dennis/">Home1st Lending Profile</a>
           <a rel="me" href="https://www.google.com/maps?cid=3829412552217676351">Google Business Profile</a>
           <a href="tel:+18503468514">850-346-8514</a>
         </div>

@@ -25,7 +25,7 @@ Keep account analytics and raw test evidence outside the public repository.
 Record timestamp, platform and visible model, signed-in/out state, prompt, fresh
 conversation URL, answer excerpt, actual cited URLs, named competitors, whether
 Dennis was included, and whether the brand was correctly connected to Dennis,
-individual NMLS 2018381, and Home 1st Lending company NMLS 1418.
+individual NMLS 2018381, and Home1st Lending company NMLS 1418.
 
 Use two fresh conversations per available platform for this unseeded prompt:
 

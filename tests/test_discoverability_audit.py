@@ -14,13 +14,13 @@ class DiscoverabilityTests(unittest.TestCase):
             "worksFor": {"@id": EMPLOYER_ID}, "brand": {"@id": BRAND_ID},
         }
         employer = {"@id": EMPLOYER_ID, "@type": "Organization",
-                    "name": "Home 1st Lending, LLC", "identifier": {"value": "1418"}}
+                    "name": "Home1st Lending, LLC", "identifier": {"value": "1418"}}
         brand = {"@id": BRAND_ID, "@type": "Brand", "name": "DR. Mortgage USA",
                  "owner": {"@id": PERSON_ID}}
         if modifier:
             modifier(person)
         html = (f'<title>Dennis Ross</title><link href="{ORIGIN + path}" rel="canonical">'
-                f'<p>Dennis NMLS 2018381; Home 1st NMLS 1418. '
+                f'<p>Dennis NMLS 2018381; Home1st NMLS 1418. '
                 'VA home loan guidance across Greater Orlando; '
                 'not a separate lender or mortgage company and not Dr. Mortgage, LLC.</p>'
                 f'<a href="{EXPERIENCE}">Profile</a>'

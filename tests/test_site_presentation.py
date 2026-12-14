@@ -41,6 +41,8 @@ class SitePresentationTests(unittest.TestCase):
                 html = response.get_data(as_text=True)
                 self.assertIn(chrome['header'], html)
                 self.assertIn(chrome['footer'], html)
+                self.assertIn('Home1st Lending, LLC', html)
+                self.assertNotRegex(html, r'(?i)\bhome\s+1st\b')
                 self.assertIn('id="menu"', html)
                 self.assertIn('/design/navigation.js', html)
                 self.assertIn('https://home1st.my1003app.com/2018381/register', chrome['header'])

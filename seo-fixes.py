@@ -26,7 +26,7 @@ print(f"  Removed {removed} old meta tags")
 # 3. Build new meta + schema
 meta = '''
     <meta name="description" content="Florida mortgage broker Dennis Ross helps you find the lowest rates on Conventional, FHA, VA, USDA, and Jumbo loans. Navy veteran. 600+ families served. NMLS #2018381.">
-    <meta name="keywords" content="mortgage broker Florida, FHA loan Florida, VA loan Florida, conventional mortgage, jumbo loan, USDA loan, mortgage rates, Dennis Ross mortgage, Home First Lending">
+    <meta name="keywords" content="mortgage broker Florida, FHA loan Florida, VA loan Florida, conventional mortgage, jumbo loan, USDA loan, mortgage rates, Dennis Ross mortgage, Home1st Lending">
     <meta name="author" content="Dennis Ross, NMLS #2018381">
     <link rel="canonical" href="https://drmortgageusa.com/">
     <meta property="og:type" content="website">

@@ -1963,11 +1963,27 @@ input[type="checkbox"] {
 #indices .indice:hover {
   transform: none;
 }
+#indices .indice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+#indices .indice span {
+  grid-column: 1 / -1;
+}
 #indices .indice strong {
-  display: block;
-  font-size: clamp(17px, 1.5vw, 24px);
-  letter-spacing: -0.4px;
-  margin-top: 5px;
+  font-size: clamp(22px, 2vw, 30px);
+  letter-spacing: -0.5px;
+}
+#indices .indice small {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  #indices .indice {
+    grid-template-columns: 1fr;
+  }
 }
 .trend-1 {
   color: var(--mint);
@@ -2040,12 +2056,16 @@ input[type="checkbox"] {
 }
 @media (max-width: 760px) {
   #indices .indice {
-    grid-template-columns: 1fr auto;
-    padding: 8px 0;
+    grid-template-columns: minmax(0, 1fr) auto 78px;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 0;
+  }
+  #indices .indice span {
+    grid-column: auto;
   }
   #indices .indice strong {
-    font-size: 16px;
-    margin-top: 0;
+    font-size: 19px;
   }
   .quoteFields {
     padding: 12px;

@@ -181,7 +181,7 @@ def inspect_page(result, origin=ORIGIN):
         if not employers or any(n.get("@type") != "Organization" or
                                 str(field(n.get("identifier"), "value")) != "1418"
                                 for n in employers):
-            issues.append("missing or incorrect Home 1st NMLS association")
+            issues.append("missing or incorrect Home1st NMLS association")
     if path in ("/about", "/va-loans-orlando") and EXPERIENCE not in page.links:
         issues.append("missing visible Experience verification link")
     if path == "/about":

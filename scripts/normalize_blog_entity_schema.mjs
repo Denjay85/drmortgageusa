@@ -25,7 +25,7 @@ const authorSameAs = [
 const home1stOrganization = {
   "@type": "Organization",
   "@id": "https://myhome1st.com/#organization",
-  name: "Home 1st Lending, LLC",
+  name: "Home1st Lending, LLC",
   url: "https://myhome1st.com/",
   identifier: {
     "@type": "PropertyValue",
@@ -65,7 +65,7 @@ const author = {
   description:
     "Navy veteran and Florida Mortgage Loan Originator helping Greater Orlando veterans, buyers, and homeowners understand VA and other mortgage options.",
   disambiguatingDescription:
-    "Dennis Ross, individual NMLS 2018381, is the Navy veteran behind the DR. Mortgage USA professional brand and originates mortgage loans through Home 1st Lending, LLC, company NMLS 1418.",
+    "Dennis Ross, individual NMLS 2018381, is the Navy veteran behind the DR. Mortgage USA professional brand and originates mortgage loans through Home1st Lending, LLC, company NMLS 1418.",
   jobTitle: "Mortgage Loan Originator and Mortgage Broker",
   identifier: {
     "@type": "PropertyValue",

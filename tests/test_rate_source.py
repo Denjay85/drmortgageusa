@@ -32,6 +32,17 @@ class MortgageNewsDailyParserTests(unittest.TestCase):
         self.assertEqual(snapshot['rates']['va30'], '6.32')
         self.assertNotIn('usda30', snapshot['rates'])
 
+    def test_daily_changes_are_signed_basis_points_from_the_same_row(self):
+        table = MND_TABLE_FIXTURE
+        for daily in ['-0.08%', '&#x2B;0.03%', '+0.00%', '--', '-0.01%']:
+            table = table.replace('%</td></tr>', '%</td><td>--</td>'
+                                  f'<td class="text-center change"><span>{daily}<i></i></span></td>'
+                                  '<td class="change">+1.21%</td> </tr>', 1)
+        snapshot = parse_mnd_snapshot(table)
+        self.assertEqual(snapshot['changesBps'], {'conv30': -8, 'conv15': 3, 'jumbo30': 0, 'va30': -1})
+        self.assertEqual(snapshot['directions']['jumbo30'], 'unchanged')
+        self.assertEqual(snapshot['rates']['fha30'], '6.30')
+
     def test_parser_rejects_an_incomplete_daily_index(self):
         incomplete = MND_TABLE_FIXTURE.replace(
             '<tr><td class="rate-product"><a href="/mortgage-rates/30-year-va">30 Yr. VA</a></td><td class="rate">6.32%</td></tr>',
@@ -46,6 +57,7 @@ class MortgageNewsDailyParserTests(unittest.TestCase):
         monday = datetime(2026, 7, 20, tzinfo=timezone.utc)
         wednesday = datetime(2026, 7, 22, tzinfo=timezone.utc)
 
+        self.assertFalse(snapshot_is_fresh({'as_of': '2026-07-21'}, now=monday))
         self.assertTrue(snapshot_is_fresh(snapshot, now=monday))
         self.assertFalse(snapshot_is_fresh(snapshot, now=wednesday))
 

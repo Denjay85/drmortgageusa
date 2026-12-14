@@ -20,40 +20,58 @@ export default function HomeInteractions() {
     ];
     const asof = $("asof"),
       indices = $("indices");
-    asof.textContent = "Checking daily trends…";
-    fetch("/api/rates?trends=1", { signal: controller.signal })
-      .then((r) => r.json())
-      .then((data) => {
-        if (!data.verified || !types.some((name) => data.directions?.[name]))
-          throw new Error("Trends unavailable");
+    asof.textContent = "Checking national averages…";
+    let loading = false;
+    async function refreshMarket() {
+      if (loading || document.hidden) return;
+      loading = true;
+      try {
+        const response = await fetch("/api/rates", {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (!response.ok) throw new Error("Market data unavailable");
+        const data = await response.json();
+        if (
+          !data.verified || data.status !== "verified" || !data.asOf ||
+          !types.every((name) => /^\d{1,2}\.\d{2}%$/.test(data.rates?.[name]))
+        ) throw new Error("Incomplete market data");
+        if (controller.signal.aborted) return;
+
+        const rows = types.map((name) => {
+          const row = document.createElement("div");
+          row.className = "indice";
+          const label = document.createElement("span");
+          label.textContent = name;
+          const rate = document.createElement("strong");
+          rate.textContent = data.rates[name];
+          const move = document.createElement("small");
+          const bp = data.changesBps?.[name];
+          if (Number.isInteger(bp)) {
+            move.className = "trend" + Math.sign(bp);
+            move.textContent = bp === 0
+              ? "Unchanged"
+              : (bp > 0 ? "+" : "−") + Math.abs(bp) + (Math.abs(bp) === 1 ? " bp" : " bps");
+          } else {
+            move.textContent = "—";
+          }
+          row.append(label, rate, move);
+          return row;
+        });
+        indices.replaceChildren(...rows);
         asof.textContent = "As of " + data.asOf;
-        indices.innerHTML = types
-          .map((name) => {
-            const d = data.directions[name];
-            const change =
-              d === "up"
-                ? ["1", "↗ Higher"]
-                : d === "down"
-                  ? ["-1", "↘ Lower"]
-                  : d === "unchanged"
-                    ? ["0", "→ Unchanged"]
-                    : ["0", "Unavailable"];
-            return (
-              '<div class="indice"><span>' +
-              name +
-              '</span><strong class="trend' +
-              change[0] +
-              '">' +
-              change[1] +
-              "</strong></div>"
-            );
-          })
-          .join("");
-      })
-      .catch(() => {
-        if (!controller.signal.aborted)
-          asof.textContent = "Daily trends temporarily unavailable";
-      });
+      } catch {
+        if (!controller.signal.aborted) {
+          indices.replaceChildren();
+          asof.textContent = "Averages unavailable. See Mortgage News Daily below.";
+        }
+      } finally {
+        loading = false;
+      }
+    }
+    refreshMarket();
+    const timer = setInterval(refreshMarket, 15 * 60 * 1000);
+    document.addEventListener("visibilitychange", refreshMarket, { signal: controller.signal });
     document
       .querySelectorAll(".close")
       .forEach((b) => (b.onclick = () => b.closest("dialog").close()));
@@ -435,7 +453,10 @@ export default function HomeInteractions() {
       } catch {}
       location.href = "/contact?scenario=1";
     };
-    return () => controller.abort();
+    return () => {
+      clearInterval(timer);
+      controller.abort();
+    };
   }, []);
   return null;
 }

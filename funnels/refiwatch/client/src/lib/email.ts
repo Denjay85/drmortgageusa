@@ -102,7 +102,7 @@ export async function sendLeadNotification(lead: Lead): Promise<void> {
         <div style="background: #f8fafc; padding: 24px; border-top: 1px solid #e2e8f0; text-align: center;">
           <p style="margin: 0; font-size: 12px; color: #666;">
             This is an automated notification from DrMortgageUSA Rate Watch System.<br/>
-            NMLS# 2018381 | Home First Lending
+            NMLS# 2018381 | Home1st Lending
           </p>
         </div>
       </div>
@@ -263,7 +263,7 @@ export async function sendRefinanceAlert(data: RefinanceAlertData): Promise<void
         <div style="background: #f8fafc; padding: 24px; border-top: 1px solid #e2e8f0; text-align: center;">
           <p style="margin: 0; font-size: 12px; color: #666;">
             This is an automated notification from DrMortgageUSA Rate Watch System.<br/>
-            NMLS# 2018381 | Home First Lending
+            NMLS# 2018381 | Home1st Lending
           </p>
           <p style="margin: 8px 0 0 0; font-size: 12px; color: #999;">
             You're receiving this because you signed up for Rate Watch alerts.<br/>

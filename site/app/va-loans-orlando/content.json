@@ -233,7 +233,7 @@
         ],
         "jobTitle": "Mortgage Loan Originator and Mortgage Broker",
         "description": "Navy veteran and Florida mortgage broker helping Greater Orlando veterans, buyers, and homeowners understand VA and other mortgage options.",
-        "disambiguatingDescription": "Dennis Ross, individual NMLS 2018381, is the Navy veteran behind the DR. Mortgage USA professional brand and website and originates mortgage loans through Home 1st Lending, LLC, company NMLS 1418.",
+        "disambiguatingDescription": "Dennis Ross, individual NMLS 2018381, is the Navy veteran behind the DR. Mortgage USA professional brand and website and originates mortgage loans through Home1st Lending, LLC, company NMLS 1418.",
         "url": "https://drmortgageusa.com/about",
         "image": "https://drmortgageusa.com/dennis-ross-headshot.png",
         "telephone": "+1-850-346-8514",
@@ -276,7 +276,7 @@
       {
         "@type": "Organization",
         "@id": "https://myhome1st.com/#organization",
-        "name": "Home 1st Lending, LLC",
+        "name": "Home1st Lending, LLC",
         "url": "https://myhome1st.com/",
         "identifier": {
           "@type": "PropertyValue",
@@ -305,8 +305,8 @@
           "Dennis Ross, Dr.MortgageUSA"
         ],
         "url": "https://drmortgageusa.com/",
-        "description": "DR. Mortgage USA is the professional brand and educational website of Navy veteran Dennis Ross, individual NMLS 2018381, serving Greater Orlando and Florida through Home 1st Lending, LLC, company NMLS 1418. It is not a separate lender or mortgage company.",
-        "disambiguatingDescription": "The DR. Mortgage USA name on drmortgageusa.com identifies Dennis Ross and his Greater Orlando mortgage practice through Home 1st Lending, LLC; it does not identify Dr. Mortgage, LLC or another separately licensed mortgage company.",
+        "description": "DR. Mortgage USA is the professional brand and educational website of Navy veteran Dennis Ross, individual NMLS 2018381, serving Greater Orlando and Florida through Home1st Lending, LLC, company NMLS 1418. It is not a separate lender or mortgage company.",
+        "disambiguatingDescription": "The DR. Mortgage USA name on drmortgageusa.com identifies Dennis Ross and his Greater Orlando mortgage practice through Home1st Lending, LLC; it does not identify Dr. Mortgage, LLC or another separately licensed mortgage company.",
         "logo": {
           "@type": "ImageObject",
           "url": "https://drmortgageusa.com/media/logo.webp"
