@@ -1,4 +1,5 @@
 "use client";
+import { useHydrated } from "../useHydrated";
 import {QuoteRate, useQuoteRate, AwaitingRate} from "./QuoteRate";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -875,6 +876,7 @@ function FixFlipCalculator() {
 }
 
 function ScenarioOptIn({ activeMode }: { activeMode: Mode }) {
+  const ready = useHydrated();
   const [saved, setSaved] = useState(false);
   const [preview, setPreview] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -889,7 +891,7 @@ function ScenarioOptIn({ activeMode }: { activeMode: Mode }) {
         <p>Send me your {label.toLowerCase()} numbers and let me know if you’d like a one-time review. This does not automatically opt you into marketing texts.</p>
       </div>
       {!saved ? (
-        <form onSubmit={async (event) => {
+        <form method="post" onSubmit={async (event) => {
           event.preventDefault();
           if (submitting) return;
           setSubmitting(true);
@@ -929,7 +931,7 @@ function ScenarioOptIn({ activeMode }: { activeMode: Mode }) {
           <label className="checkbox-field"><input name="emailConsent" type="checkbox" required /><span>Email this scenario and allow a reply about this request. I acknowledge the <a href="/privacy">Privacy Policy</a>.</span></label>
           <label className="checkbox-field"><input name="reviewRequested" type="checkbox" /><span>Optional: have Dennis check the assumptions in this scenario.</span></label>
           {error ? <p className="form-error" role="alert">{error}</p> : null}
-          <button className="button button-gold" type="submit" disabled={submitting}>{submitting ? "Sending..." : `Save this ${label} scenario`}</button>
+          <button className="button button-gold" type="submit" disabled={!ready || submitting}>{submitting ? "Sending..." : `Save this ${label} scenario`}</button>
           <p className="form-note">Consent is not a condition of obtaining services.</p>
         </form>
       ) : (
@@ -944,6 +946,7 @@ function ScenarioOptIn({ activeMode }: { activeMode: Mode }) {
 }
 
 export default function MortgageStudio() {
+  const ready = useHydrated();
   const [activeMode, setActiveMode] = useState<Mode>("purchase");
 
   useEffect(() => {
@@ -981,7 +984,7 @@ export default function MortgageStudio() {
           {modes.map((mode, index) => (
             <button
               type="button"
-              role="tab"
+              role="tab" disabled={!ready}
               aria-selected={activeMode === mode.id}
               aria-controls="studio-workspace"
               className={activeMode === mode.id ? "active" : ""}

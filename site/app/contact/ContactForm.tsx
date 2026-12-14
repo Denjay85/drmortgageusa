@@ -1,9 +1,11 @@
 "use client";
+import { useHydrated } from "../useHydrated";
 
 import { useState, useEffect, useRef } from "react";
 import { submitLead } from "../lead-client";
 
 export default function ContactForm() {
+  const ready = useHydrated();
   const [sent, setSent] = useState(false);
   const [preview, setPreview] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -28,7 +30,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="form-card" onSubmit={async (event) => {
+    <form method="post" className="form-card" onSubmit={async (event) => {
       event.preventDefault();
       if (submitting) return;
       setSubmitting(true);
@@ -67,7 +69,7 @@ export default function ContactForm() {
       <label className="checkbox-field"><input type="checkbox" name="callConsent" /><span>Optional: Dennis may call me about this request. This is separate from email permission.</span></label>
       <label className="checkbox-field"><input type="checkbox" name="smsConsent" /><span>Optional: Dennis may text me about this request. Message and data rates may apply. Reply STOP to opt out.</span></label>
       {error ? <p className="form-error" role="alert">{error} You can also call 850-346-8514.</p> : null}
-      <button className="button button-gold" type="submit" disabled={submitting}>{submitting ? "Sending..." : "Request the conversation"}</button>
+      <button className="button button-gold" type="submit" disabled={!ready || submitting}>{submitting ? "Sending..." : "Request the conversation"}</button>
       <p className="form-note">Consent is not a condition of obtaining services.</p>
     </form>
   );

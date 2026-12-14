@@ -1,4 +1,5 @@
 "use client";
+import { useHydrated } from "../useHydrated";
 
 import Link from "next/link";
 import { useLayoutEffect, useMemo, useState } from "react";
@@ -440,6 +441,7 @@ function summaryFor(answers: Answers) {
 }
 
 export default function PathFinder() {
+  const ready = useHydrated();
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [complete, setComplete] = useState(false);
@@ -524,7 +526,7 @@ export default function PathFinder() {
         {!contactStep && currentStep ? (
           <div className="choice-grid">
             {currentStep.choices.map((choice) => (
-              <button type="button" aria-pressed={answers[currentStep.key]===choice.value} data-goal={currentStep.key==="goal"?choice.value:undefined} className="choice-card" onClick={() => choose(currentStep.key, choice.value)} key={choice.value}>
+              <button type="button" disabled={!ready} aria-pressed={answers[currentStep.key]===choice.value} data-goal={currentStep.key==="goal"?choice.value:undefined} className="choice-card" onClick={() => choose(currentStep.key, choice.value)} key={choice.value}>
                 <span>{choice.label}</span>
                 <small>{choice.detail}</small>
                 <b aria-hidden="true">→</b>
@@ -532,7 +534,7 @@ export default function PathFinder() {
             ))}
           </div>
         ) : (
-          <form className="path-contact" onSubmit={async (event) => {
+          <form method="post" className="path-contact" onSubmit={async (event) => {
             event.preventDefault();
             if (submitting) return;
             setSubmitting(true);
@@ -572,7 +574,7 @@ export default function PathFinder() {
             <label className="checkbox-field"><input name="callConsent" type="checkbox" /><span>Optional: Dennis may call me about this request.</span></label>
             <label className="checkbox-field"><input name="smsConsent" type="checkbox" /><span>Optional: Dennis may text me about this request. Message and data rates may apply. Reply STOP to opt out.</span></label>
             {error ? <p className="form-error" role="alert">{error} You can also call 850-346-8514.</p> : null}
-            <button className="button button-gold" type="submit" disabled={submitting}>{submitting ? "Sending..." : "Show my plan"}</button>
+            <button className="button button-gold" type="submit" disabled={!ready || submitting}>{submitting ? "Sending..." : "Show my plan"}</button>
             <p className="form-note">Consent is not a condition of obtaining services.</p>
           </form>
         )}

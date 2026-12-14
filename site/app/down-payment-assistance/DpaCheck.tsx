@@ -1,9 +1,11 @@
 "use client";
+import { useHydrated } from "../useHydrated";
 
 import { useState } from "react";
 import { submitLead } from "../lead-client";
 
 export default function DpaCheck() {
+  const ready = useHydrated();
   const [submitted, setSubmitted] = useState(false);
   const [preview, setPreview] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -20,7 +22,7 @@ export default function DpaCheck() {
   }
 
   return (
-    <form className="dpa-check-form" onSubmit={async (event) => {
+    <form method="post" className="dpa-check-form" onSubmit={async (event) => {
       event.preventDefault();
       if (submitting) return;
       setSubmitting(true);
@@ -105,7 +107,7 @@ export default function DpaCheck() {
       <label className="checkbox-field"><input type="checkbox" name="callConsent" /><span>Optional: Dennis may call me about this request.</span></label>
       <label className="checkbox-field"><input type="checkbox" name="smsConsent" /><span>Optional: Dennis may text me about this request. Message and data rates may apply. Reply STOP to opt out.</span></label>
       {error ? <p className="form-error" role="alert">{error} You can also call 850-346-8514.</p> : null}
-      <button className="button button-gold" type="submit" disabled={submitting}>{submitting ? "Sending..." : "Have Dennis review my options"}</button>
+      <button className="button button-gold" type="submit" disabled={!ready || submitting}>{submitting ? "Sending..." : "Have Dennis review my options"}</button>
       <p className="form-note">This is an educational starting review, not a commitment to lend or a determination of eligibility. Consent is not a condition of obtaining services.</p>
     </form>
   );

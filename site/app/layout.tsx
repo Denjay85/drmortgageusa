@@ -58,7 +58,7 @@ export default function RootLayout({
     <html lang="en">
       <head />
       <body>
-        <script defer src="/design/navigation.js" />
+        <Script src="/design/navigation.js" strategy="beforeInteractive" />
         <Script src="/assets/lead-context.js?v=20261008-1" strategy="beforeInteractive" />
         <Script src="/site-tracking.js" strategy="beforeInteractive" />
         {children}
