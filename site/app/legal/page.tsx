@@ -11,10 +11,7 @@ export const metadata: Metadata = {
 export default function LegalPage() {
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Policies & disclosures"
-        title="The important information should be easy to find."
-        body="Review the website terms, communications terms, accessibility commitment, licensing information, and the current privacy policy."
+      <PageHero eyebrow="DR. Mortgage USA" title="Policies and" accent="disclosures." scene="palm" body="Review the website terms, communications terms, accessibility commitment, licensing information, and the current privacy policy."
       />
       <section className="section">
         <div className="shell legal-content">

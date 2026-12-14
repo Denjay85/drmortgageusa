@@ -1033,13 +1033,13 @@ def serve_dpa():
     return Response(html, mimetype='text/html')
 
 
-@app.route('/va-loans-orlando')
-@app.route('/orlando-mortgage-broker')
-@app.route('/first-time-homebuyer-orlando')
-@app.route('/refinance-florida')
-@app.route('/heloc-orlando')
+@app.route('/va-loans-orlando', strict_slashes=False)
+@app.route('/orlando-mortgage-broker', strict_slashes=False)
+@app.route('/first-time-homebuyer-orlando', strict_slashes=False)
+@app.route('/refinance-florida', strict_slashes=False)
+@app.route('/heloc-orlando', strict_slashes=False)
 def serve_service_page():
-    page_slug = request.path.lstrip('/')
+    page_slug = request.path.strip('/')
     if page_slug == 'va-loans-orlando':
         redesign = send_redesign_page(page_slug)
         if redesign is not None:
@@ -1472,7 +1472,9 @@ def mortgage_rates_api():
             'status': 'verified',
             'verified': True,
             'cached': cached,
-            'rates': rates,
+            'rates': {} if request.args.get('trends') else rates,
+            'directions': {MND_RATE_LABELS[k]: v for k, v in snapshot.get('directions', {}).items()
+                           if k in MND_RATE_LABELS},
             'asOf': as_of,
             'reviewed': as_of,
             'source': {
@@ -1536,6 +1538,11 @@ def blog_archive_api():
             published = _meta_content(document, 'article:published_time')
             url = f'/blog/{slug}'
             canonical = f'https://drmortgageusa.com{url}'
+            # A copy edit changes sitemap lastmod, never the publication date.
+            if not published:
+                date_match = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})', document)
+                if date_match:
+                    published = date_match.group(1)
             published = published[:10] or sitemap_dates.get(canonical, '')
 
             posts.append({

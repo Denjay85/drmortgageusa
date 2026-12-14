@@ -31,49 +31,28 @@ test("server-renders the DR. Mortgage USA homepage and key resource paths", asyn
   const html = await response.text();
   assert.match(html, /DR\. Mortgage USA/);
   assert.doesNotMatch(html, /Dr\. Mortgage USA/);
-  assert.match(html, /Hundreds/);
-  assert.doesNotMatch(html, /600\+/);
-  assert.match(html, /make the mortgage make sense before you make a move/);
-  assert.match(html, /class="brand-mark"/);
+  assert.match(html, /Your mortgage\./);
+  assert.match(html, /Hey, I’m Dennis/);
+  assert.match(html, /id="menu"/);
   assert.match(html, /href="\/blog"/);
   assert.match(html, /href="\/dpa"/);
-  assert.match(html, /href="\/dpa" class="nav-dpa">DPA programs/);
   assert.match(html, /href="\/heloc-calculator"/);
-  assert.match(html, /Today&#x27;s national mortgage rate index/);
-  assert.match(html, /Checking Mortgage News Daily/);
-  assert.match(html, /Verifying today&#x27;s index/);
-  assert.doesNotMatch(html, /USDA 30-year/);
-  assert.doesNotMatch(html, /6\.65%/);
-  assert.match(html, /Create Rate Watch/);
-  assert.match(html, /Email me about this rate-watch request/);
+  assert.match(html, /Mortgage rate trends/);
+  assert.match(html, /Request rate watch/);
+  assert.doesNotMatch(html, /6\.65%|Preview only/);
   assert.match(html, /assets\/lead-context\.js/);
   assert.ok(/<input(?=[^>]*name="emailConsent")(?=[^>]*required="")[^>]*>/.test(html), "rate-watch permission must be explicitly required");
   assert.match(html, /id="rates"/);
-  assert.ok(
-    html.indexOf('class="hero-rates-panel') > html.indexOf('class="hero-portrait"'),
-    "the rate strip should follow the main hero row in document flow",
-  );
-  assert.match(html, /Questions before the call/);
-  assert.match(html, /Can I explore my mortgage options without a credit check/);
+  assert.ok(html.indexOf('id="rates"') > html.indexOf('class="hero"'));
+  assert.match(html, /Can I start without a credit check/);
   assert.match(html, /href="\/faq"/);
-  assert.match(html, /Choose your conversation/);
-  assert.match(html, /Active path/);
-  assert.match(html, /start with the payment you can live with/i);
-  assert.match(html, /First home, next home, or relocation/);
-  assert.match(html, /current home and timing/i);
-  assert.match(html, /Try your numbers/);
-  assert.match(html, /Put in the numbers you know/);
+  assert.match(html, /Build my mortgage plan/);
   assert.match(html, /Open the secure application/);
   assert.match(html, /home1st\.my1003app\.com\/2018381\/register/);
-  assert.match(html, /aria-label="Home or property value"/);
-  assert.match(html, /aria-label="Interest rate assumption"/);
-  assert.doesNotMatch(html, /type="range"/);
-  assert.doesNotMatch(html, /class="flag-wave-sheen"/);
-  assert.match(html, /class="client-motion-wall"/);
-  assert.equal((html.match(/class="client-motion-tile\b/g) ?? []).length, 16);
-  assert.doesNotMatch(html, /Closing\s+\d+/i);
-  assert.match(html, /Start simple\. Build from there/);
-  assert.match(html, /class="premium-process"/);
+  assert.match(html, /id="modes"/);
+  assert.match(html, /id="photoViewer"/);
+  assert.equal((html.match(/src="\/design\/closing-day-\d+\.webp"/g) ?? []).length,14);
+  assert.match(html, /src="\/design\/podcast.webp"/);
   if (process.env.NEXT_PUBLIC_INDEXABLE === "false") {
     assert.match(html, /name="robots" content="noindex, nofollow"/);
   } else {
@@ -142,8 +121,8 @@ test("server-renders the DR. Mortgage USA homepage and key resource paths", asyn
   assert.ok(home1st.sameAs.includes("https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/1418"));
   assert.ok(home1st.sameAs.includes("https://www.yelp.com/biz/home-1st-lending-lake-mary-2"));
   assert.ok(!person.sameAs.includes("https://www.yelp.com/biz/home-1st-lending-lake-mary-2"));
-  assert.match(html, /Do your homework on me/);
-  assert.match(html, /You should feel comfortable with the person helping you/);
+  assert.match(html, /16 years/);
+  assert.match(html, /nmlsconsumeraccess.org/);
   assert.match(html, /alt="DR\. Mortgage USA logo"/);
   assert.match(html, /rel="me" href="https:\/\/www\.linkedin\.com\/in\/dennis-ross-87491257"/);
   assert.match(html, /rel="me" href="https:\/\/linktr\.ee\/dr\.mortgageusa"/);
@@ -167,11 +146,11 @@ test("VA page shares the main site design while keeping its search and lead cont
   const response = await render("/va-loans-orlando");
   assert.equal(response.status, 200);
   const html = await response.text();
-  for (const className of ["site-header", "site-footer", "page-hero", "mobile-menu"]) {
+  for (const className of ["site-header", "site-footer", "page-hero"]) {
     assert.ok(html.includes(`class="${className}"`), className);
   }
   assert.match(html, /form-card va-review-card/);
-  assert.match(html, /<h1>VA Loans in Orlando Without the Confusion<\/h1>/);
+  assert.match(html, /<h1>VA loans in.*?<em>Orlando.<\/em><\/h1>/);
   assert.match(html, /rel="canonical" href="https:\/\/drmortgageusa.com\/va-loans-orlando"/);
   assert.match(html, /property="og:url" content="https:\/\/drmortgageusa.com\/va-loans-orlando"/);
   assert.match(html, /id="request-review"/);
@@ -188,9 +167,9 @@ test("VA page shares the main site design while keeping its search and lead cont
 
 test("renders the blog, DPA, and HELOC destinations", async () => {
   const cases = [
-    ["/blog", /Search the library/, /Publishing since February 2026/],
-    ["/dpa", /latest verified assistance program rates/, /Have Dennis review my options/],
-    ["/heloc-calculator", /How much equity could you use/, /Modeled available line/],
+    ["/blog", /Florida mortgage <em>insights/, /id="query"/],
+    ["/dpa", /Florida Housing rate sheet/, /Have Dennis review my options/],
+    ["/heloc-calculator", /HELOC payment/, /Modeled available line/],
   ];
 
   for (const [path, heading, capability] of cases) {
@@ -209,8 +188,8 @@ test("renders the blog, DPA, and HELOC destinations", async () => {
 
   const blogResponse = await render("/blog");
   const blogHtml = await blogResponse.text();
-  assert.equal((blogHtml.match(/class="blog-card"/g) ?? []).length, 48);
-  assert.match(blogHtml, /VA Loan Guide for Florida Veterans/);
+  assert.equal((blogHtml.match(/class="story"/g) ?? []).length, 12);
+  assert.match(blogHtml, /Filter by month/);
   const blogEntityMatch = blogHtml.match(/<script type="application\/ld\+json">(.*?)<\/script>/);
   assert.ok(blogEntityMatch, "blog entity graph should render");
   const blogEntityGraph = JSON.parse(blogEntityMatch[1]);
@@ -231,7 +210,7 @@ test("renders the blog, DPA, and HELOC destinations", async () => {
 
   const dpaResponse = await render("/dpa");
   const dpaHtml = await dpaResponse.text();
-  assert.match(dpaHtml, /Checking the official rate sheet/);
+  assert.match(dpaHtml, /View the official Florida Housing rate sheet/);
   assert.doesNotMatch(dpaHtml, /July 15, 2026|7\.000%|7\.500%/);
   assert.match(dpaHtml, /Program lock rates are not ordinary retail rate quotes/);
 });
@@ -270,7 +249,7 @@ test("renders the About portrait in a proportion-controlled frame", async () => 
   assert.doesNotMatch(html, /class="flag-wave-sheen"/);
   assert.match(html, /Dennis Ross, DR\. Mortgage USA/);
   assert.match(html, /<title>Dennis Ross, NMLS 2018381 \| Florida Mortgage Broker<\/title>/);
-  assert.match(html, /Mortgage decisions get easier when somebody takes the time to listen/);
+  assert.match(html, /16 years in the military/);
   assert.match(html, /Mortgage conversations are personal/);
   assert.match(html, /You will get a straight answer, even when the right answer is to wait/);
   assert.match(html, /Easy to verify/);
@@ -335,8 +314,8 @@ test("renders a searchable, categorized mortgage FAQ", async () => {
 test("Ask Dr. Mortgage lives on the main site with internal blog entry points", async () => {
   const blog = await (await render("/blog")).text();
   assert.doesNotMatch(blog, /chatgpt\.site/);
-  assert.equal((blog.match(/href="\/ask-dr-mortgage(?:\?|\")/g) ?? []).length, 5);
-  assert.match(blog, /question=What%20is%20an%20IRRRL%3F/);
+  assert.ok((blog.match(/href="\/ask-dr-mortgage"/g) ?? []).length >= 2);
+  assert.match(blog, /id="question"/);
   const response = await render("/ask-dr-mortgage");
   assert.equal(response.status, 200);
   const html = await response.text();

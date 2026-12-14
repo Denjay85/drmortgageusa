@@ -12,10 +12,7 @@ export const metadata: Metadata = {
 export default function ToolsPage() {
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Run the numbers your way"
-        title="Choose the question you are trying to answer."
-        body="Buying, refinancing, using a VA benefit, comparing rent with ownership, or investing all require different math. Pick the calculator that matches your situation and put in the numbers you know."
+      <PageHero eyebrow="Ten ways to run the numbers" title="Mortgage" accent="calculators." scene="desk" body="Buying, refinancing, using a VA benefit, comparing rent with ownership, or investing all require different math. Pick the calculator that matches your situation and put in the numbers you know."
       >
         <a className="button button-gold" href="#mortgage-studio">View all 10 calculators</a>
         <a className="button button-outline-light" href="#va-purchase">VA calculator</a>

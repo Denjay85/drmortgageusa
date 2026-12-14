@@ -47,6 +47,7 @@ def parse_mnd_snapshot(document):
     daily_table = document[header.end():block_end]
 
     rates = {}
+    directions = {}
     for key, (path, label) in MND_PRODUCT_ROWS.items():
         row = re.search(
             rf'<a[^>]+href=["\']{re.escape(path)}["\'][^>]*>'
@@ -62,12 +63,16 @@ def parse_mnd_snapshot(document):
         if not 2.0 <= value <= 15.0:
             raise ValueError(f'MND returned an implausible value for {label}')
         rates[key] = f'{value:.2f}'
+        change = re.search(r'\brate-(up|down|unchanged)\b', daily_table[row.end():].split('</tr>')[0])
+        if change:
+            directions[key] = change.group(1)
 
     raw_date = header.group(1)
     date_format = '%m/%d/%Y' if len(raw_date.rsplit('/', 1)[-1]) == 4 else '%m/%d/%y'
     as_of_date = datetime.strptime(raw_date, date_format).date()
     return {
         'rates': rates,
+        'directions': directions,
         'as_of': as_of_date.isoformat(),
         'source': 'Mortgage News Daily',
         'source_url': MND_URL,

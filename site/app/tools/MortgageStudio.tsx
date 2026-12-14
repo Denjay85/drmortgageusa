@@ -1,11 +1,11 @@
 "use client";
+import {QuoteRate, useQuoteRate, AwaitingRate} from "./QuoteRate";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import HelocCalculator from "./HelocCalculator";
 import CalculatorNumberInput from "../CalculatorNumberInput";
 import { readMortgageScenario } from "../scenario-store";
 import { submitLead } from "../lead-client";
-import { readRateIndexSelection, resolveIndexAssumption, type IndexAssumption, type RateModelIndex } from "../rate-model";
 
 type Mode =
   | "purchase"
@@ -249,42 +249,13 @@ function ScenarioLayout({
   );
 }
 
-// Apply the selected verified index once. An edit made while the feed is
-// loading takes precedence, and no subsequent render overwrites user inputs.
-function useIndexRate(defaultRate: number, defaultYears: number, assumption?: IndexAssumption) {
-  const [rate, restoreRate] = useState(defaultRate);
-  const [years, restoreYears] = useState(defaultYears);
-  const rateEdited = useRef(false);
-  const termEdited = useRef(false);
-  const setRate = useCallback((value: number) => {
-    rateEdited.current = true;
-    restoreRate(value);
-  }, []);
-  const setYears = useCallback((value: number) => {
-    termEdited.current = true;
-    restoreYears(value);
-  }, []);
-
-  useEffect(() => {
-    if (!assumption) return;
-    let active = true;
-    Promise.resolve().then(() => {
-      if (!active) return;
-      if (!rateEdited.current) restoreRate(assumption.rate);
-      if (!termEdited.current) restoreYears(assumption.years);
-    });
-    return () => { active = false; };
-  }, [assumption]);
-
-  return { rate, years, setRate, setYears, restoreRate };
-}
-
-function PurchaseCalculator({ indexAssumption }: { indexAssumption?: IndexAssumption }) {
+function PurchaseCalculator() {
   const [homePrice, setHomePrice] = useState(400000);
   const [downPayment, setDownPayment] = useState(20000);
   const [loanType, setLoanType] = useState<LoanType>("Conventional");
-  const { years, rate, setRate, setYears, restoreRate } = useIndexRate(6.65, 30, indexAssumption);
-  const loanTypeEdited = useRef(false);
+  const [years, setYears] = useState(30);
+  const rateQuote = useQuoteRate();
+  const rate = rateQuote.value;
   const [taxes, setTaxes] = useState(4800);
   const [insurance, setInsurance] = useState(2400);
   const [hoa, setHoa] = useState(0);
@@ -292,29 +263,14 @@ function PurchaseCalculator({ indexAssumption }: { indexAssumption?: IndexAssump
   useEffect(() => {
     const saved = readMortgageScenario();
     if (!saved || !["purchase", "va", "fha"].includes(saved.goal)) return;
-    let active = true;
-    Promise.resolve().then(() => {
-      if (!active) return;
+    const frame = window.requestAnimationFrame(() => {
       setHomePrice(saved.homePrice);
       setDownPayment(saved.downPayment);
-      if (!readRateIndexSelection(window.location.search)) {
-        restoreRate(saved.rate);
-        if (saved.goal === "va") setLoanType("VA");
-        if (saved.goal === "fha") setLoanType("FHA");
-      }
+      if (saved.goal === "va") setLoanType("VA");
+      if (saved.goal === "fha") setLoanType("FHA");
     });
-    return () => { active = false; };
-  }, [restoreRate]);
-
-  useEffect(() => {
-    if (!indexAssumption) return;
-    let active = true;
-    Promise.resolve().then(() => {
-      if (!active) return;
-      if (!loanTypeEdited.current) setLoanType("Conventional");
-    });
-    return () => { active = false; };
-  }, [indexAssumption]);
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   const result = useMemo(() => {
     const baseLoan = Math.max(0, homePrice - downPayment);
@@ -335,7 +291,7 @@ function PurchaseCalculator({ indexAssumption }: { indexAssumption?: IndexAssump
       eyebrow="Purchase payment"
       title="What could the full monthly payment look like?"
       description="Change the home price, down payment, and loan type. The estimate will update the loan payment, property costs, and mortgage insurance together."
-      result={<ResultPanel
+      result={rateQuote.valid ? <ResultPanel
         eyebrow={`${loanType} purchase scenario`}
         label="Estimated monthly payment"
         value={money.format(result.total)}
@@ -349,11 +305,11 @@ function PurchaseCalculator({ indexAssumption }: { indexAssumption?: IndexAssump
           { label: "Modeled total loan", value: money.format(result.totalLoan) },
         ]}
         note="This is a useful starting point, not a quote or approval. FHA and VA have their own fees and rules, so use those dedicated calculators when either program matters to you."
-      />}
+      /> : <AwaitingRate />}
     >
       <NumberField label="Home price" value={homePrice} onChange={setHomePrice} step={5000} min={50000} />
       <NumberField label="Down payment" value={downPayment} onChange={setDownPayment} step={1000} />
-      <SelectField label="Loan type" value={loanType} onChange={(value) => { loanTypeEdited.current = true; setLoanType(value as LoanType); }} options={[
+      <SelectField label="Loan type" value={loanType} onChange={(value) => setLoanType(value as LoanType)} options={[
         { value: "Conventional", label: "Conventional" },
         { value: "FHA", label: "FHA" },
         { value: "VA", label: "VA, first-use fee assumption" },
@@ -362,7 +318,7 @@ function PurchaseCalculator({ indexAssumption }: { indexAssumption?: IndexAssump
       <SelectField label="Loan term" value={years} onChange={(value) => setYears(Number(value))} options={[
         { value: 30, label: "30 years" }, { value: 20, label: "20 years" }, { value: 15, label: "15 years" },
       ]} />
-      <NumberField label="Interest rate (%)" value={rate} onChange={setRate} step={0.05} />
+      <QuoteRate label="Interest rate (%)" quote={rateQuote} />
       <NumberField label="Property tax (annual)" value={taxes} onChange={setTaxes} step={100} />
       <NumberField label="Home insurance (annual)" value={insurance} onChange={setInsurance} step={100} />
       <NumberField label="HOA fees (monthly)" value={hoa} onChange={setHoa} step={25} />
@@ -376,7 +332,8 @@ function AffordabilityCalculator() {
   const [targetDti, setTargetDti] = useState(43);
   const [downPercent, setDownPercent] = useState(5);
   const [loanType, setLoanType] = useState<LoanType>("Conventional");
-  const [rate, setRate] = useState(6.65);
+  const rateQuote = useQuoteRate();
+  const rate = rateQuote.value;
   const [years, setYears] = useState(30);
   const [taxRate, setTaxRate] = useState(1.2);
   const [insurance, setInsurance] = useState(2400);
@@ -409,7 +366,7 @@ function AffordabilityCalculator() {
       eyebrow="Affordability"
       title="What price range may fit the income and debts you entered?"
       description="Choose a loan type and a target debt-to-income ratio. The calculator will work backward to estimate a possible housing budget and purchase price."
-      result={<ResultPanel
+      result={rateQuote.valid ? <ResultPanel
         eyebrow={`${loanType} affordability scenario`}
         label="Modeled home price"
         value={money.format(result.price)}
@@ -421,7 +378,7 @@ function AffordabilityCalculator() {
           { label: "Modeled total DTI", value: `${result.backEndDti.toFixed(1)}%` },
         ]}
         note="Treat this as a planning ceiling, not a target, approval, or promise. The way income is counted, along with credit, cash reserves, property costs, and program rules, can change the result."
-      />}
+      /> : <AwaitingRate />}
     >
       <NumberField label="Gross monthly household income" value={income} onChange={setIncome} step={250} />
       <NumberField label="Monthly debts" value={debts} onChange={setDebts} step={50} help="Auto loans, cards, student loans, support, and other qualifying debts." />
@@ -434,7 +391,7 @@ function AffordabilityCalculator() {
       <SelectField label="Loan term" value={years} onChange={(value) => setYears(Number(value))} options={[
         { value: 30, label: "30 years" }, { value: 15, label: "15 years" },
       ]} />
-      <NumberField label="Interest rate (%)" value={rate} onChange={setRate} step={0.05} />
+      <QuoteRate label="Interest rate (%)" quote={rateQuote} />
       <NumberField label="Property-tax assumption (%)" value={taxRate} onChange={setTaxRate} step={0.05} />
       <NumberField label="Home insurance (annual)" value={insurance} onChange={setInsurance} step={100} />
       <NumberField label="HOA fees (monthly)" value={hoa} onChange={setHoa} step={25} />
@@ -442,10 +399,12 @@ function AffordabilityCalculator() {
   );
 }
 
-function FhaCalculator({ indexAssumption }: { indexAssumption?: IndexAssumption }) {
+function FhaCalculator() {
   const [price, setPrice] = useState(350000);
   const [downPercent, setDownPercent] = useState(3.5);
-  const { years, rate, setRate, setYears, restoreRate } = useIndexRate(6.25, 30, indexAssumption);
+  const rateQuote = useQuoteRate();
+  const rate = rateQuote.value;
+  const [years, setYears] = useState(30);
   const [taxes, setTaxes] = useState(4200);
   const [insurance, setInsurance] = useState(2400);
   const [hoa, setHoa] = useState(0);
@@ -453,15 +412,12 @@ function FhaCalculator({ indexAssumption }: { indexAssumption?: IndexAssumption 
   useEffect(() => {
     const saved = readMortgageScenario();
     if (!saved || saved.goal !== "fha") return;
-    let active = true;
-    Promise.resolve().then(() => {
-      if (!active) return;
+    const frame = window.requestAnimationFrame(() => {
       setPrice(saved.homePrice);
       setDownPercent(saved.homePrice ? saved.downPayment / saved.homePrice * 100 : 0);
-      if (!readRateIndexSelection(window.location.search)) restoreRate(saved.rate);
     });
-    return () => { active = false; };
-  }, [restoreRate]);
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   const result = useMemo(() => {
     const down = price * downPercent / 100;
@@ -480,7 +436,7 @@ function FhaCalculator({ indexAssumption }: { indexAssumption?: IndexAssumption 
       eyebrow="FHA purchase"
       title="What does an FHA payment look like with its mortgage insurance included?"
       description="See the down payment, base loan, upfront mortgage insurance, monthly mortgage insurance, and full estimated payment in one place."
-      result={<ResultPanel
+      result={rateQuote.valid ? <ResultPanel
         eyebrow="FHA payment scenario"
         label="Estimated monthly payment"
         value={money.format(result.total)}
@@ -494,11 +450,11 @@ function FhaCalculator({ indexAssumption }: { indexAssumption?: IndexAssumption 
           { label: "Estimated monthly MIP", value: `${money.format(result.monthlyMip)}/mo` },
         ]}
         note="HUD’s 1.75% upfront MIP and common annual MIP bands are modeled. High-balance loans, loan term, LTV, case timing, and program exceptions can change the premium."
-      />}
+      /> : <AwaitingRate />}
     >
       <NumberField label="Home price" value={price} onChange={setPrice} step={5000} min={50000} />
       <NumberField label="Down payment (%)" value={downPercent} onChange={setDownPercent} step={0.5} />
-      <NumberField label="Interest rate (%)" value={rate} onChange={setRate} step={0.05} />
+      <QuoteRate label="Interest rate (%)" quote={rateQuote} />
       <SelectField label="Loan term" value={years} onChange={(value) => setYears(Number(value))} options={[
         { value: 30, label: "30 years" }, { value: 15, label: "15 years" },
       ]} />
@@ -512,9 +468,11 @@ function FhaCalculator({ indexAssumption }: { indexAssumption?: IndexAssumption 
 function RefinanceCalculator() {
   const [propertyValue, setPropertyValue] = useState(500000);
   const [balance, setBalance] = useState(320000);
-  const [currentRate, setCurrentRate] = useState(7.25);
+  const currentRateQuote = useQuoteRate();
+  const currentRate = currentRateQuote.value;
   const [remainingYears, setRemainingYears] = useState(27);
-  const [newRate, setNewRate] = useState(6.25);
+  const newRateQuote = useQuoteRate();
+  const newRate = newRateQuote.value;
   const [newYears, setNewYears] = useState(30);
   const [closingCosts, setClosingCosts] = useState(6500);
   const [cashOut, setCashOut] = useState(0);
@@ -525,7 +483,6 @@ function RefinanceCalculator() {
     const frame = window.requestAnimationFrame(() => {
       setPropertyValue(saved.homePrice);
       setBalance(Math.max(0, saved.homePrice - saved.downPayment));
-      setNewRate(saved.rate);
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);
@@ -545,7 +502,7 @@ function RefinanceCalculator() {
       eyebrow="Rate-and-term or cash-out"
       title="Would the new mortgage improve enough to justify replacing the old one?"
       description="Enter the new rate, term, costs, and any cash out. Then compare the payment change, the time it takes to recover the cost, and the resulting loan-to-value."
-      result={<ResultPanel
+      result={currentRateQuote.valid && newRateQuote.valid ? <ResultPanel
         eyebrow="Refinance comparison"
         label={result.monthlySavings >= 0 ? "Estimated monthly savings" : "Estimated monthly increase"}
         value={money.format(Math.abs(result.monthlySavings))}
@@ -559,13 +516,13 @@ function RefinanceCalculator() {
           { label: "Financed closing costs", value: money.format(closingCosts) },
         ]}
         note="A lower payment does not automatically make a refinance worthwhile. Also compare the interest over the new term, closing costs, escrow changes, mortgage insurance, taxes, and how long you expect to keep the loan."
-      />}
+      /> : <AwaitingRate multiple />}
     >
       <NumberField label="Estimated property value" value={propertyValue} onChange={setPropertyValue} step={5000} />
       <NumberField label="Current principal balance" value={balance} onChange={setBalance} step={5000} />
-      <NumberField label="Current interest rate (%)" value={currentRate} onChange={setCurrentRate} step={0.05} />
+      <QuoteRate label="Current interest rate (%)" quote={currentRateQuote} />
       <NumberField label="Years remaining" value={remainingYears} onChange={setRemainingYears} step={1} min={1} />
-      <NumberField label="Proposed interest rate (%)" value={newRate} onChange={setNewRate} step={0.05} />
+      <QuoteRate label="Proposed interest rate (%)" quote={newRateQuote} />
       <SelectField label="Proposed loan term" value={newYears} onChange={(value) => setNewYears(Number(value))} options={[
         { value: 30, label: "30 years" }, { value: 20, label: "20 years" }, { value: 15, label: "15 years" },
       ]} />
@@ -579,7 +536,8 @@ function RentVsBuyCalculator() {
   const [rent, setRent] = useState(2400);
   const [price, setPrice] = useState(400000);
   const [downPercent, setDownPercent] = useState(5);
-  const [rate, setRate] = useState(6.65);
+  const rateQuote = useQuoteRate();
+  const rate = rateQuote.value;
   const [years, setYears] = useState(30);
   const [taxes, setTaxes] = useState(4800);
   const [insurance, setInsurance] = useState(2400);
@@ -612,7 +570,7 @@ function RentVsBuyCalculator() {
       eyebrow="Rent vs. buy"
       title="Which choice may leave you in a better position over the years you expect to stay?"
       description="Compare rent growth, home maintenance, possible appreciation, loan payoff, and selling costs instead of looking at only this month&apos;s payment."
-      result={<ResultPanel
+      result={rateQuote.valid ? <ResultPanel
         eyebrow={`${horizon}-year comparison`}
         label={result.difference >= 0 ? "Modeled buying advantage" : "Modeled renting advantage"}
         value={money.format(Math.abs(result.difference))}
@@ -626,12 +584,12 @@ function RentVsBuyCalculator() {
           { label: "Remaining mortgage balance", value: money.format(result.balance) },
         ]}
         note="This planning model excludes tax benefits, investment returns on cash, rent deposits, major repairs, transaction-specific costs, and uncertainty in appreciation. Small assumption changes can reverse the result."
-      />}
+      /> : <AwaitingRate />}
     >
       <NumberField label="Current monthly rent" value={rent} onChange={setRent} step={50} />
       <NumberField label="Home price" value={price} onChange={setPrice} step={5000} />
       <NumberField label="Down payment (%)" value={downPercent} onChange={setDownPercent} step={0.5} />
-      <NumberField label="Interest rate (%)" value={rate} onChange={setRate} step={0.05} />
+      <QuoteRate label="Interest rate (%)" quote={rateQuote} />
       <SelectField label="Loan term" value={years} onChange={(value) => setYears(Number(value))} options={[
         { value: 30, label: "30 years" }, { value: 15, label: "15 years" },
       ]} />
@@ -647,10 +605,12 @@ function RentVsBuyCalculator() {
   );
 }
 
-function VaPurchaseCalculator({ indexAssumption }: { indexAssumption?: IndexAssumption }) {
+function VaPurchaseCalculator() {
   const [price, setPrice] = useState(450000);
   const [downPercent, setDownPercent] = useState(0);
-  const { years, rate, setRate, setYears, restoreRate } = useIndexRate(6.25, 30, indexAssumption);
+  const rateQuote = useQuoteRate();
+  const rate = rateQuote.value;
+  const [years, setYears] = useState(30);
   const [taxes, setTaxes] = useState(5400);
   const [insurance, setInsurance] = useState(3000);
   const [hoa, setHoa] = useState(0);
@@ -660,15 +620,12 @@ function VaPurchaseCalculator({ indexAssumption }: { indexAssumption?: IndexAssu
   useEffect(() => {
     const saved = readMortgageScenario();
     if (!saved || saved.goal !== "va") return;
-    let active = true;
-    Promise.resolve().then(() => {
-      if (!active) return;
+    const frame = window.requestAnimationFrame(() => {
       setPrice(saved.homePrice);
       setDownPercent(saved.homePrice ? saved.downPayment / saved.homePrice * 100 : 0);
-      if (!readRateIndexSelection(window.location.search)) restoreRate(saved.rate);
     });
-    return () => { active = false; };
-  }, [restoreRate]);
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   const result = useMemo(() => {
     const down = price * downPercent / 100;
@@ -686,7 +643,7 @@ function VaPurchaseCalculator({ indexAssumption }: { indexAssumption?: IndexAssu
       eyebrow="VA purchase"
       title="See the VA payment with the benefit&apos;s actual moving parts included."
       description="Compare zero down with putting cash down, first use with later use, and a possible funding fee exemption. The full estimated payment updates as you go."
-      result={<ResultPanel
+      result={rateQuote.valid ? <ResultPanel
         eyebrow="VA purchase scenario"
         label="Estimated monthly payment"
         value={money.format(result.total)}
@@ -700,11 +657,11 @@ function VaPurchaseCalculator({ indexAssumption }: { indexAssumption?: IndexAssu
           { label: "Monthly mortgage insurance", value: "$0" },
         ]}
         note="VA eligibility, entitlement, reasonable value, residual income, credit, occupancy, property requirements, and lender guidelines still apply. Verify exemption status on the Certificate of Eligibility."
-      />}
+      /> : <AwaitingRate />}
     >
       <NumberField label="Home price" value={price} onChange={setPrice} step={5000} />
       <NumberField label="Down payment (%)" value={downPercent} onChange={setDownPercent} step={0.5} />
-      <NumberField label="Interest rate (%)" value={rate} onChange={setRate} step={0.05} />
+      <QuoteRate label="Interest rate (%)" quote={rateQuote} />
       <SelectField label="Loan term" value={years} onChange={(value) => setYears(Number(value))} options={[
         { value: 30, label: "30 years" }, { value: 15, label: "15 years" },
       ]} />
@@ -723,9 +680,11 @@ function VaRefinanceCalculator() {
   const [refiType, setRefiType] = useState<"IRRRL" | "Cash-out">("IRRRL");
   const [propertyValue, setPropertyValue] = useState(500000);
   const [balance, setBalance] = useState(350000);
-  const [currentRate, setCurrentRate] = useState(7);
+  const currentRateQuote = useQuoteRate();
+  const currentRate = currentRateQuote.value;
   const [remainingYears, setRemainingYears] = useState(27);
-  const [newRate, setNewRate] = useState(6);
+  const newRateQuote = useQuoteRate();
+  const newRate = newRateQuote.value;
   const [newYears, setNewYears] = useState(30);
   const [closingCosts, setClosingCosts] = useState(5000);
   const [cashOut, setCashOut] = useState(0);
@@ -750,7 +709,7 @@ function VaRefinanceCalculator() {
       eyebrow="VA refinance / IRRRL"
       title="Compare a VA streamline with a VA cash-out refinance."
       description="Switch between the two paths to see how the funding fee, new loan amount, payment, and time needed to recover the cost may change."
-      result={<ResultPanel
+      result={currentRateQuote.valid && newRateQuote.valid ? <ResultPanel
         eyebrow={`${refiType} scenario`}
         label={result.savings >= 0 ? "Estimated monthly savings" : "Estimated monthly increase"}
         value={money.format(Math.abs(result.savings))}
@@ -764,16 +723,16 @@ function VaRefinanceCalculator() {
           { label: "Cash out", value: refiType === "Cash-out" ? money.format(cashOut) : "$0" },
         ]}
         note="IRRRLs have their own seasoning, recoupment, payment-benefit, occupancy, and existing-VA-loan rules. A VA cash-out refinance requires a different analysis and underwriting path."
-      />}
+      /> : <AwaitingRate multiple />}
     >
       <SelectField label="VA refinance type" value={refiType} onChange={(value) => setRefiType(value as "IRRRL" | "Cash-out")} options={[
         { value: "IRRRL", label: "IRRRL / VA streamline" }, { value: "Cash-out", label: "VA cash-out refinance" },
       ]} />
       <NumberField label="Estimated property value" value={propertyValue} onChange={setPropertyValue} step={5000} />
       <NumberField label="Current principal balance" value={balance} onChange={setBalance} step={5000} />
-      <NumberField label="Current interest rate (%)" value={currentRate} onChange={setCurrentRate} step={0.05} />
+      <QuoteRate label="Current interest rate (%)" quote={currentRateQuote} />
       <NumberField label="Years remaining" value={remainingYears} onChange={setRemainingYears} step={1} min={1} />
-      <NumberField label="Proposed interest rate (%)" value={newRate} onChange={setNewRate} step={0.05} />
+      <QuoteRate label="Proposed interest rate (%)" quote={newRateQuote} />
       <SelectField label="Proposed loan term" value={newYears} onChange={(value) => setNewYears(Number(value))} options={[
         { value: 30, label: "30 years" }, { value: 20, label: "20 years" }, { value: 15, label: "15 years" },
       ]} />
@@ -790,7 +749,8 @@ function VaRefinanceCalculator() {
 function DscrCalculator() {
   const [price, setPrice] = useState(350000);
   const [downPercent, setDownPercent] = useState(25);
-  const [rate, setRate] = useState(7.5);
+  const rateQuote = useQuoteRate();
+  const rate = rateQuote.value;
   const [years, setYears] = useState(30);
   const [rent, setRent] = useState(3200);
   const [taxes, setTaxes] = useState(4200);
@@ -816,7 +776,7 @@ function DscrCalculator() {
       eyebrow="DSCR investor"
       title="Does the property income support the property payment?"
       description="Enter the rent, full property payment, and operating costs. The calculator will show both a lender-style coverage ratio and a practical cash-flow view."
-      result={<ResultPanel
+      result={rateQuote.valid ? <ResultPanel
         eyebrow="Rental coverage scenario"
         label="Modeled rent-to-PITIA ratio"
         value={`${result.ratio.toFixed(2)}×`}
@@ -830,11 +790,11 @@ function DscrCalculator() {
           { label: "Cash down", value: money.format(result.down) },
         ]}
         note="DSCR definitions, minimum ratios, vacancy treatment, operating-expense treatment, appraisal rent, reserves, prepayment penalties, and pricing vary by lender and program."
-      />}
+      /> : <AwaitingRate />}
     >
       <NumberField label="Purchase price" value={price} onChange={setPrice} step={5000} />
       <NumberField label="Down payment (%)" value={downPercent} onChange={setDownPercent} step={1} />
-      <NumberField label="Interest rate (%)" value={rate} onChange={setRate} step={0.05} />
+      <QuoteRate label="Interest rate (%)" quote={rateQuote} />
       <SelectField label="Loan term" value={years} onChange={(value) => setYears(Number(value))} options={[
         { value: 30, label: "30 years" }, { value: 15, label: "15 years" },
       ]} />
@@ -853,7 +813,8 @@ function FixFlipCalculator() {
   const [arv, setArv] = useState(425000);
   const [downPercent, setDownPercent] = useState(20);
   const [rehabFinanced, setRehabFinanced] = useState(90);
-  const [rate, setRate] = useState(10.5);
+  const rateQuote = useQuoteRate();
+  const rate = rateQuote.value;
   const [months, setMonths] = useState(9);
   const [points, setPoints] = useState(2);
   const [closingCosts, setClosingCosts] = useState(6000);
@@ -882,7 +843,7 @@ function FixFlipCalculator() {
       eyebrow="Fix & flip"
       title="Does the project still work after the costs you cannot ignore?"
       description="Bring the purchase, rehab, financing, points, holding costs, selling costs, and after-repair value into one project estimate."
-      result={<ResultPanel
+      result={rateQuote.valid ? <ResultPanel
         eyebrow={`${months}-month project scenario`}
         label="Modeled net profit"
         value={money.format(result.profit)}
@@ -896,14 +857,14 @@ function FixFlipCalculator() {
           { label: "Loan-to-cost", value: `${result.loanToCost.toFixed(1)}%` },
         ]}
         note="This model does not include taxes, permit overruns, draw timing, inspection fees, extension fees, contingency, lender reserves, or changes in sale price. A negative result means modeled costs exceed ARV."
-      />}
+      /> : <AwaitingRate />}
     >
       <NumberField label="Purchase price" value={purchasePrice} onChange={setPurchasePrice} step={5000} />
       <NumberField label="Rehab budget" value={rehab} onChange={setRehab} step={5000} />
       <NumberField label="After-repair value (ARV)" value={arv} onChange={setArv} step={5000} />
       <NumberField label="Down payment (%)" value={downPercent} onChange={setDownPercent} step={1} />
       <NumberField label="Rehab financed (%)" value={rehabFinanced} onChange={setRehabFinanced} step={5} />
-      <NumberField label="Interest rate (%)" value={rate} onChange={setRate} step={0.25} />
+      <QuoteRate label="Interest rate (%)" quote={rateQuote} />
       <NumberField label="Project term (months)" value={months} onChange={setMonths} step={1} min={1} />
       <NumberField label="Lender points (%)" value={points} onChange={setPoints} step={0.25} />
       <NumberField label="Closing and lender costs" value={closingCosts} onChange={setClosingCosts} step={500} />
@@ -923,9 +884,9 @@ function ScenarioOptIn({ activeMode }: { activeMode: Mode }) {
   return (
     <section className="studio-optin">
       <div>
-        <p className="eyebrow">Want a second set of eyes?</p>
-        <h2>Save the numbers or ask me to check the assumptions.</h2>
-        <p>Email this {label.toLowerCase()} setup to yourself. If you want, ask me for a one-time review. This does not automatically opt you into marketing texts.</p>
+        <p className="eyebrow">Scenario review</p>
+        <h2>Want me to look over the numbers?</h2>
+        <p>Send me your {label.toLowerCase()} numbers and let me know if you’d like a one-time review. This does not automatically opt you into marketing texts.</p>
       </div>
       {!saved ? (
         <form onSubmit={async (event) => {
@@ -934,6 +895,14 @@ function ScenarioOptIn({ activeMode }: { activeMode: Mode }) {
           setSubmitting(true);
           setError("");
           const form = new FormData(event.currentTarget);
+          const rates = document.querySelectorAll<HTMLInputElement>("#studio-workspace [data-quote-rate], #studio-workspace [data-quote-apr]");
+          for (const rate of rates) {
+            if (!rate.reportValidity()) {
+              setError("Check the rate fields before saving.");
+              setSubmitting(false);
+              return;
+            }
+          }
           const scenarioInputs = Array.from(document.querySelectorAll<HTMLInputElement | HTMLSelectElement>("#studio-workspace input, #studio-workspace select")).map((input) => ({
             name: input.name || input.closest("label")?.querySelector("span")?.textContent || input.type,
             value: input.value,
@@ -974,112 +943,29 @@ function ScenarioOptIn({ activeMode }: { activeMode: Mode }) {
   );
 }
 
-type IndexHandoff =
-  | { status: "none" }
-  | { status: "loading"; index: RateModelIndex }
-  | { status: "ready"; assumption: IndexAssumption }
-  | { status: "unavailable" };
-
-function IndexContext({ handoff }: { handoff: IndexHandoff }) {
-  if (handoff.status === "none") return null;
-  return (
-    <div className="studio-index-context" role="status" aria-live="polite">
-      {handoff.status === "loading" ? (
-        <p>Loading the latest published {handoff.index.label} index from Mortgage News Daily...</p>
-      ) : handoff.status === "unavailable" ? (
-        <p>The selected national index could not be loaded. The calculator&apos;s inputs remain editable assumptions, not current Mortgage News Daily pricing.</p>
-      ) : (
-        <>
-          <p><strong>Starting index: {handoff.assumption.label}, {handoff.assumption.rate.toFixed(2)}%</strong>{" · as of "}{handoff.assumption.asOf}</p>
-          <p>Mortgage News Daily national index, not a quote, APR, or offer to lend. The rate and term remain editable.</p>
-          {handoff.assumption.id === "jumbo-30" ? <p>This uses the Jumbo index in the purchase-payment model. Jumbo loan limits and lender-specific underwriting are not modeled.</p> : null}
-        </>
-      )}
-    </div>
-  );
-}
-
 export default function MortgageStudio() {
   const [activeMode, setActiveMode] = useState<Mode>("purchase");
-  const [selectedIndex, setSelectedIndex] = useState<RateModelIndex | null>(null);
-  const [indexHandoff, setIndexHandoff] = useState<IndexHandoff>({ status: "none" });
 
   useEffect(() => {
     const syncFromHash = () => {
       const hash = window.location.hash.replace("#", "") as Mode;
-      let index = readRateIndexSelection(window.location.search);
-      // A different calculator anchor is a new user choice, not an instruction
-      // to reapply a rate from the previous program.
-      if (index && modes.some((item) => item.id === hash) && hash !== index.mode) {
-        const url = new URL(window.location.href);
-        url.searchParams.delete("rateIndex");
-        window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
-        index = null;
-      }
-      const mode = index?.mode ?? hash;
-      setSelectedIndex(index);
-      if (!index) setIndexHandoff(new URLSearchParams(window.location.search).has("rateIndex")
-        ? { status: "unavailable" } : { status: "none" });
-      if (modes.some((item) => item.id === mode)) {
-        setActiveMode(mode);
+      if (modes.some((mode) => mode.id === hash)) {
+        setActiveMode(hash);
         window.requestAnimationFrame(() => {
-          document.getElementById("studio-workspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          document.getElementById("studio-workspace")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
         });
       }
     };
     syncFromHash();
     window.addEventListener("hashchange", syncFromHash);
-    window.addEventListener("popstate", syncFromHash);
-    return () => {
-      window.removeEventListener("hashchange", syncFromHash);
-      window.removeEventListener("popstate", syncFromHash);
-    };
+    return () => window.removeEventListener("hashchange", syncFromHash);
   }, []);
-
-  useEffect(() => {
-    if (!selectedIndex) return;
-    const controller = new AbortController();
-    Promise.resolve().then(() => {
-      if (!controller.signal.aborted) setIndexHandoff({ status: "loading", index: selectedIndex });
-    });
-    const timeout = window.setTimeout(() => {
-      controller.abort();
-      setIndexHandoff({ status: "unavailable" });
-    }, 15000);
-    fetch("/api/rates?source=mnd-daily-v2", { signal: controller.signal, cache: "no-store" })
-      .then((response) => {
-        if (!response.ok) throw new Error("Rate source request failed");
-        return response.json() as Promise<unknown>;
-      })
-      .then((payload) => {
-        if (controller.signal.aborted) return;
-        const assumption = resolveIndexAssumption(selectedIndex, payload);
-        setIndexHandoff(assumption ? { status: "ready", assumption } : { status: "unavailable" });
-      })
-      .catch(() => {
-        // Cleanup aborts must not replace a newer selection or manual mode.
-        if (!controller.signal.aborted) setIndexHandoff({ status: "unavailable" });
-      })
-      .finally(() => window.clearTimeout(timeout));
-    return () => {
-      window.clearTimeout(timeout);
-      controller.abort();
-    };
-  }, [selectedIndex]);
 
   const chooseMode = (mode: Mode) => {
     setActiveMode(mode);
-    setSelectedIndex(null);
-    setIndexHandoff({ status: "none" });
-    const url = new URL(window.location.href);
-    url.searchParams.delete("rateIndex");
-    url.hash = mode;
-    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
-    document.getElementById("studio-workspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.history.replaceState(null, "", `#${mode}`);
+    document.getElementById("studio-workspace")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
   };
-
-  const indexAssumption = indexHandoff.status === "ready" && indexHandoff.assumption.mode === activeMode
-    ? indexHandoff.assumption : undefined;
 
   return (
     <div className="mortgage-studio" id="mortgage-studio">
@@ -1087,9 +973,9 @@ export default function MortgageStudio() {
         <div className="studio-navigation-heading">
           <div>
             <p className="eyebrow">What are you trying to figure out?</p>
-            <h2>Ten real mortgage questions. Ten calculators built for the job.</h2>
+            <h2>Choose a calculator.</h2>
           </div>
-          <p>Choose a question below. You can switch calculators without losing the numbers in the one you are using.</p>
+          <p>Select a tool to see the inputs and results below.</p>
         </div>
         <div className="studio-mode-grid" role="tablist" aria-label="Calculator suite">
           {modes.map((mode, index) => (
@@ -1111,25 +997,24 @@ export default function MortgageStudio() {
         </div>
       </div>
 
-      <div className="studio-workspace anchor-target" id="studio-workspace" role="tabpanel" key={activeMode}>
-        <IndexContext handoff={indexHandoff} />
-        {activeMode === "purchase" ? <PurchaseCalculator indexAssumption={indexAssumption} /> : null}
+      <div className="studio-workspace anchor-target" id="studio-workspace" role="tabpanel" key={"workspace-"+activeMode}>
+        {activeMode === "purchase" ? <PurchaseCalculator /> : null}
         {activeMode === "affordability" ? <AffordabilityCalculator /> : null}
-        {activeMode === "fha" ? <FhaCalculator indexAssumption={indexAssumption} /> : null}
+        {activeMode === "fha" ? <FhaCalculator /> : null}
         {activeMode === "refinance" ? <RefinanceCalculator /> : null}
         {activeMode === "rent-buy" ? <RentVsBuyCalculator /> : null}
-        {activeMode === "va-purchase" ? <VaPurchaseCalculator indexAssumption={indexAssumption} /> : null}
+        {activeMode === "va-purchase" ? <VaPurchaseCalculator /> : null}
         {activeMode === "va-refinance" ? <VaRefinanceCalculator /> : null}
         {activeMode === "dscr" ? <DscrCalculator /> : null}
         {activeMode === "fix-flip" ? <FixFlipCalculator /> : null}
         {activeMode === "heloc" ? <HelocCalculator /> : null}
       </div>
 
-      <ScenarioOptIn activeMode={activeMode} />
+      <ScenarioOptIn key={activeMode} activeMode={activeMode} />
 
       <aside className="studio-methodology">
         <strong>Methodology & source notes</strong>
-        <p>Every result is an educational illustration, not a quote, approval, commitment, tax opinion, or investment recommendation. Default rates are editable assumptions, not advertised pricing.</p>
+        <p>Every result is an educational illustration, not a quote, approval, commitment, tax opinion, or investment recommendation. You supply the interest rate. These tools do not calculate APR or offer loan terms.</p>
         <div>
           <a href="https://answers.hud.gov/FHA/s/article/What-is-the-FHA-Mortgage-Insurance-Premium-structure-for-forward-mortgage-loans">HUD FHA mortgage-insurance structure</a>
           <a href="https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/">VA funding-fee chart</a>

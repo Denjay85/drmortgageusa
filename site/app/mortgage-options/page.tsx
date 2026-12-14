@@ -62,14 +62,11 @@ const options = [
 export default function MortgageOptionsPage() {
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Mortgage options"
-        title="You do not need to know the loan name before we start."
-        body="Tell me what you are trying to accomplish. I will help you compare the payment, cash, timing, and tradeoffs so the loan fits the move you are actually making."
+      <PageHero eyebrow="Florida mortgage options" title="Find a loan that fits" accent="your plans." scene="home" body="Tell me what you are trying to accomplish. I will help you compare the payment, cash, timing, and tradeoffs so the loan fits the move you are actually making."
       >
         <Link className="button button-gold" href="/get-started">Find my likely path</Link>
         <Link className="button button-outline-light" href="/contact">Talk with Dennis</Link>
-      </PageHero>
+      </PageHero><div className="trust-strip"><div className="shell optionNav"><a href="/first-time-homebuyer-orlando">First-time buyers ↗</a><a href="/va-loans-orlando">VA loans ↗</a><a href="/refinance-florida">Refinancing ↗</a><a href="/heloc-orlando">Home equity ↗</a><a href="/dpa">Down payment help ↗</a></div></div>
 
       <section className="content-section">
         <div className="shell">

@@ -85,16 +85,16 @@ class Document(HTMLParser):
 @lru_cache(maxsize=2)
 def _chrome(path, modified):
     doc = Document(Path(path).read_text(encoding='utf-8'))
-    required = [doc.find(class_name='topline'), doc.find('header', 'site-header'),
-                doc.find('footer', 'site-footer'), doc.find(class_name='mobile-actions')]
+    required = [doc.find('header', 'site-header'),
+                doc.find('footer', 'site-footer')]
     if not all(required):
         raise ValueError('Main-site export is missing shared navigation components')
     styles = [doc.outer(node) for node in doc.elements
               if node.tag == 'link' and node.attrs.get('rel') == 'stylesheet']
     if not styles:
         raise ValueError('Main-site stylesheet is missing')
-    return dict(header=doc.outer(required[0]) + doc.outer(required[1]),
-                footer=doc.outer(required[2]), mobile_actions=doc.outer(required[3]),
+    return dict(header=doc.outer(required[0]),
+                footer=doc.outer(required[1]),
                 styles='\n'.join(styles))
 
 
@@ -183,7 +183,8 @@ def article_content(source):
         if footer:
             content += '<div class="article-disclosure">' + doc.inner(footer) + '</div>'
         content += '</div>'
-    return '<article class="site-article">' + presentation_markup(content) + '</article>'
+    content = content.replace('<table', '<div class="table-scroll"><table').replace('</table>', '</table></div>')
+    return '<article class="site-article">'  + presentation_markup(content) + '</article>'
 
 
 def privacy_content(source):

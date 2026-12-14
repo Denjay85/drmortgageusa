@@ -19,12 +19,9 @@ const programFamilies = [
 export default function DownPaymentAssistancePage() {
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Down payment assistance"
-        title="Need help covering the down payment or closing costs?"
-        body="You may have more options than you think. I will help you sort through what may actually work before you get your hopes up or rule yourself out."
+      <PageHero eyebrow="Florida assistance programs" title="Help with your" accent="down payment." scene="palm" body="You may have more options than you think. I will help you sort through what may actually work before you get your hopes up or rule yourself out."
       >
-        <Link className="button button-gold" href="#dpa-rates">See today&apos;s DPA rates</Link>
+        <Link className="button button-gold" href="#dpa-rates">Florida Housing rate sheet</Link>
         <Link className="button button-outline-light" href="#dpa-check">Have Dennis check my options</Link>
       </PageHero>
 

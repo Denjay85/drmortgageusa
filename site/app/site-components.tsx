@@ -1,85 +1,131 @@
-import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import ScenarioDock from "./ScenarioDock";
-import SiteAtmosphere from "./SiteAtmosphere";
+import Image from "next/image";
+import type { CSSProperties, ReactNode } from "react";
 
 export const secureApplicationUrl =
   "https://home1st.my1003app.com/2018381/register";
 
 export function Header() {
   return (
-    <>
-      <div className="topline">
-        <div className="shell topline-inner">
-          <span>Florida mortgage guidance, built around your numbers.</span>
-          <span className="topline-proof">NMLS #2018381 · Navy Veteran · Orlando, FL</span>
-        </div>
+    <header className="site-header">
+      <div className="wrap bar">
+        <Link prefetch={false} className="brand" href="/">
+          <img alt="" src="/design/logo.webp" />
+          <span>
+            DR. Mortgage <b>USA</b>
+            <small>DENNIS ROSS · NMLS #2018381</small>
+          </span>
+        </Link>
+        <nav id="nav">
+          <a className="mob" href="/get-started">
+            Build my plan
+          </a>
+          <a href="/mortgage-options">Loans</a>
+          <Link prefetch={false} href="/#rates">Rates</Link>
+          <a href="/tools">Calculators</a>
+          <a href="/dpa">Down payment help</a>
+          <a href="/blog">Blog</a>
+          <a href="/ask-dr-mortgage">Ask Dr. Mortgage</a>
+          <a className="mob" href="tel:+18503468514">
+            Call (850) 346-8514
+          </a>
+          <a className="mob" href="/about">
+            About Dennis
+          </a>
+        </nav>
+        <a
+          aria-label="Call Dennis at 850 346 8514"
+          className="call"
+          href="tel:+18503468514"
+        >
+          <svg
+            aria-hidden="true"
+            className="lucide lucide-phone"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            {" "}
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>{" "}
+          </svg>
+          <span>(850) 346-8514</span>
+        </a>
+        <a className="planQuick" href="/get-started">
+          Build my plan
+        </a>
+        <a
+          className="btn apply"
+          href="https://home1st.my1003app.com/2018381/register"
+          rel="noopener"
+          target="_blank"
+        >
+          Apply now{" "}
+          <svg
+            aria-hidden="true"
+            className="lucide lucide-arrow-up-right"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            {" "}
+            <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>{" "}
+          </svg>
+        </a>
+        <button
+          aria-controls="nav"
+          aria-expanded="false"
+          aria-label="Menu"
+          id="menu"
+        >
+          <svg
+            aria-hidden="true"
+            className="lucide lucide-menu"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            {" "}
+            <line x1="4" x2="20" y1="12" y2="12"></line>{" "}
+            <line x1="4" x2="20" y1="6" y2="6"></line>{" "}
+            <line x1="4" x2="20" y1="18" y2="18"></line>{" "}
+          </svg>
+        </button>
       </div>
-      <header className="site-header">
-        <div className="shell header-inner">
-          <Link href="/" className="brand" aria-label="DR. Mortgage USA home">
-            <span className="brand-mark" aria-hidden="true">
-              <Image src="/media/logo.webp" alt="DR. Mortgage USA logo" width={48} height={48} priority unoptimized />
-            </span>
-            <span>
-              <strong>DR. Mortgage USA</strong>
-              <small>Dennis Ross · Mortgage Broker</small>
-            </span>
-          </Link>
-
-          <nav className="desktop-nav" aria-label="Primary navigation">
-            <Link href="/va-loans-orlando">VA loans</Link>
-            <Link href="/mortgage-options">Mortgage options</Link>
-            <Link className="nav-dpa" href="/dpa">DPA programs</Link>
-            <Link href="/#rates">Today&apos;s rates</Link>
-            <Link href="/tools">Tools</Link>
-            <Link href="/resources">Resources</Link>
-            <Link href="/blog">Blog</Link>
-            <Link href="/faq">FAQ</Link>
-            <Link href="/about">About Dennis</Link>
-          </nav>
-
-          <div className="header-actions">
-            <a className="header-phone" href="tel:+18503468514" aria-label="Call Dennis at 850-346-8514">
-              <small>Call Dennis</small>
-              <strong>(850) 346-8514</strong>
-            </a>
-            <Link className="button button-gold button-small" href="/get-started">
-              Build my plan
-            </Link>
-          </div>
-
-          <details className="mobile-menu">
-            <summary aria-label="Open navigation">Menu</summary>
-            <nav aria-label="Mobile navigation">
-              <Link href="/va-loans-orlando">VA loans in Orlando</Link>
-              <Link href="/mortgage-options">Mortgage options</Link>
-              <Link className="nav-dpa" href="/dpa">DPA programs</Link>
-              <Link href="/#rates">Today&apos;s rates</Link>
-              <Link href="/tools">Tools & calculators</Link>
-              <Link href="/resources">Resources</Link>
-              <Link href="/blog">Blog</Link>
-              <Link href="/faq">Mortgage FAQ</Link>
-              <Link href="/about">About Dennis</Link>
-              <Link href="/contact">Book a conversation</Link>
-              <Link className="button button-gold" href="/get-started">Build my plan</Link>
-            </nav>
-          </details>
-        </div>
-      </header>
-    </>
+    </header>
   );
 }
-
 export function Footer() {
   return (
     <footer className="site-footer">
       <div className="shell footer-grid">
         <div className="footer-brand">
-          <Link href="/" className="brand brand-light">
+          <Link prefetch={false} href="/" className="brand brand-light">
             <span className="brand-mark" aria-hidden="true">
-              <Image src="/media/logo.webp" alt="DR. Mortgage USA logo" width={56} height={56} unoptimized />
+              <Image
+                src="/media/logo.webp"
+                alt="DR. Mortgage USA logo"
+                width={56}
+                height={56}
+                unoptimized
+              />
             </span>
             <span>
               <strong>DR. Mortgage USA</strong>
@@ -90,46 +136,60 @@ export function Footer() {
             Mortgage guidance for Florida buyers, homeowners, veterans, and
             investors without the call-center runaround.
           </p>
-          <a className="footer-phone" href="tel:+18503468514">850-346-8514</a>
+          <a className="footer-phone" href="tel:+18503468514">
+            850-346-8514
+          </a>
         </div>
 
         <div>
           <h2>Explore</h2>
-          <Link href="/va-loans-orlando">VA loans in Orlando</Link>
-          <Link href="/mortgage-options">Mortgage options</Link>
-          <Link href="/#rates">Today&apos;s rates</Link>
-          <Link href="/tools">Calculators & tools</Link>
-          <Link href="/resources">Guides & updates</Link>
-          <Link href="/dpa">Down payment assistance</Link>
-          <Link href="/blog">Mortgage blog</Link>
-          <Link href="/faq">Mortgage FAQ</Link>
-          <Link href="/about">Meet Dennis</Link>
+          <a href="/va-loans-orlando">VA loans in Orlando</a>
+          <a href="/mortgage-options">Mortgage options</a>
+          <Link prefetch={false} href="/#rates">Mortgage rate trends</Link>
+          <a href="/tools">Calculators & tools</a>
+          <a href="/resources">Guides & updates</a>
+          <a href="/dpa">Down payment assistance</a>
+          <a href="/blog">Mortgage blog</a>
+          <a href="/faq">Mortgage FAQ</a>
+          <a href="/about">About Dennis</a>
         </div>
 
         <div>
           <h2>Next step</h2>
-          <Link href="/get-started">Build my mortgage plan</Link>
-          <Link href="/contact">Book a conversation</Link>
+          <a href="/get-started">Build my mortgage plan</a>
+          <a href="/contact">Book a conversation</a>
           <a href={secureApplicationUrl}>Secure application</a>
         </div>
 
         <div>
           <h2>Connect with Dennis</h2>
-          <a rel="me" href="https://www.instagram.com/dr.mortgageusa/">Instagram</a>
-          <a rel="me" href="https://www.facebook.com/100084710485166">Facebook</a>
-          <a rel="me" href="https://www.linkedin.com/in/dennis-ross-87491257">LinkedIn</a>
-          <a rel="me" href="https://www.youtube.com/@Dr.MortgageUSA">YouTube</a>
-          <a rel="me" href="https://linktr.ee/dr.mortgageusa">Linktree</a>
-          <a href="https://www.google.com/maps?cid=3829412552217676351">Google reviews</a>
+          <a rel="me" href="https://www.instagram.com/dr.mortgageusa/">
+            Instagram
+          </a>
+          <a rel="me" href="https://www.facebook.com/100084710485166">
+            Facebook
+          </a>
+          <a rel="me" href="https://www.linkedin.com/in/dennis-ross-87491257">
+            LinkedIn
+          </a>
+          <a rel="me" href="https://www.youtube.com/@Dr.MortgageUSA">
+            YouTube
+          </a>
+          <a rel="me" href="https://linktr.ee/dr.mortgageusa">
+            Linktree
+          </a>
+          <a href="https://www.google.com/maps?cid=3829412552217676351">
+            Google reviews
+          </a>
         </div>
 
         <div>
           <h2>Important</h2>
-          <Link href="/legal#privacy">Privacy</Link>
-          <Link href="/legal#terms">Terms</Link>
-          <Link href="/legal#sms">SMS terms</Link>
-          <Link href="/legal#accessibility">Accessibility</Link>
-          <Link href="/legal#licensing">Licensing & disclosures</Link>
+          <a href="/legal#privacy">Privacy</a>
+          <a href="/legal#terms">Terms</a>
+          <a href="/legal#sms">SMS terms</a>
+          <a href="/legal#accessibility">Accessibility</a>
+          <a href="/legal#licensing">Licensing & disclosures</a>
         </div>
       </div>
 
@@ -141,9 +201,10 @@ export function Footer() {
           Programs, rates, and availability may change without notice.
         </p>
         <p>
-          DR. Mortgage USA is Dennis Ross&apos;s professional brand and educational
-          website. It is not a separate lender or mortgage company; mortgage loan
-          origination is conducted through Home 1st Lending, LLC, NMLS #1418.
+          DR. Mortgage USA is Dennis Ross&apos;s professional brand and
+          educational website. It is not a separate lender or mortgage company;
+          mortgage loan origination is conducted through Home 1st Lending, LLC,
+          NMLS #1418.
         </p>
         <p>© 2026 DR. Mortgage USA. All rights reserved.</p>
       </div>
@@ -151,22 +212,24 @@ export function Footer() {
   );
 }
 
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({
+  children,
+  home = false,
+}: {
+  children: ReactNode;
+  home?: boolean;
+}) {
   return (
-    <>
-      <SiteAtmosphere />
+    <div id="top" className={home ? "home" : "inner"}>
+      <a className="skip" href="#content">
+        Skip to content
+      </a>
       <Header />
-      <main>{children}</main>
+      <main id="content">{children}</main>
       <Footer />
-      <ScenarioDock />
-      <div className="mobile-actions" aria-label="Quick actions">
-        <a className="button button-outline-light" href="tel:+18503468514">Call Dennis</a>
-        <Link className="button button-gold" href="/get-started">Build my plan</Link>
-      </div>
-    </>
+    </div>
   );
 }
-
 export function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="eyebrow">{children}</p>;
 }
@@ -183,7 +246,9 @@ export function SectionHeading({
   align?: "left" | "center";
 }) {
   return (
-    <div className={`section-heading ${align === "center" ? "section-heading-center" : ""}`}>
+    <div
+      className={`section-heading ${align === "center" ? "section-heading-center" : ""}`}
+    >
       <Eyebrow>{eyebrow}</Eyebrow>
       <h2>{title}</h2>
       {body ? <p>{body}</p> : null}
@@ -192,10 +257,16 @@ export function SectionHeading({
 }
 
 export function IconBadge({ children }: { children: ReactNode }) {
-  return <span className="icon-badge" aria-hidden="true">{children}</span>;
+  return (
+    <span className="icon-badge" aria-hidden="true">
+      {children}
+    </span>
+  );
 }
 
 export function PageHero({
+  accent,
+  scene,
   eyebrow,
   title,
   body,
@@ -204,13 +275,30 @@ export function PageHero({
   eyebrow: string;
   title: string;
   body: string;
+  accent?: string;
+  scene?: string;
   children?: ReactNode;
 }) {
   return (
-    <section className="page-hero">
+    <section
+      className="page-hero"
+      style={
+        {
+          "--scene": "url(/design/" + (scene || "home") + ".webp)",
+        } as CSSProperties
+      }
+    >
       <div className="shell page-hero-inner">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h1>{title}</h1>
+        <h1>
+          {title}
+          {accent && (
+            <>
+              {" "}
+              <em>{accent}</em>
+            </>
+          )}
+        </h1>
         <p>{body}</p>
         {children ? <div className="hero-actions">{children}</div> : null}
       </div>
@@ -234,8 +322,12 @@ export function FinalCTA({
           <p>{body}</p>
         </div>
         <div className="final-cta-actions">
-          <Link className="button button-gold" href="/get-started">Build my mortgage plan</Link>
-          <Link className="button button-outline-light" href="/contact">Book a conversation</Link>
+          <a className="button button-gold" href="/get-started">
+            Build my mortgage plan
+          </a>
+          <a className="button button-outline-light" href="/contact">
+            Book a conversation
+          </a>
         </div>
       </div>
     </section>

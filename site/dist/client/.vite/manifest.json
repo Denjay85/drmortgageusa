@@ -1,66 +1,4 @@
 {
-  "../../../../../Volumes/GORD Portable Sto 1/AI Agent Storage/Hermes/workspace/drmortgageusa-blog-publisher/site/node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "assets/layout-segment-context-DWxgugNM.js",
-    "name": "layout-segment-context",
-    "src": "../../../../../Volumes/GORD Portable Sto 1/AI Agent Storage/Hermes/workspace/drmortgageusa-blog-publisher/site/node_modules/vinext/dist/shims/layout-segment-context.js",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-S-ySWqyJ.js",
-      "virtual:vinext-app-browser-entry",
-      "_framework-CXnKph_e.js"
-    ]
-  },
-  "../../../../../Volumes/GORD Portable Sto 1/AI Agent Storage/Hermes/workspace/drmortgageusa-blog-publisher/site/node_modules/vinext/dist/shims/router.js": {
-    "file": "assets/router-BNyZFwH5.js",
-    "name": "router",
-    "src": "../../../../../Volumes/GORD Portable Sto 1/AI Agent Storage/Hermes/workspace/drmortgageusa-blog-publisher/site/node_modules/vinext/dist/shims/router.js",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-S-ySWqyJ.js",
-      "virtual:vinext-app-browser-entry",
-      "_framework-CXnKph_e.js",
-      "_link-C_9giiJ8.js"
-    ],
-    "dynamicImports": [
-      "_framework-CXnKph_e.js"
-    ]
-  },
-  "../../../../../Volumes/GORD Portable Sto 1/AI Agent Storage/Hermes/workspace/drmortgageusa-blog-publisher/site/node_modules/vinext/dist/shims/script.js": {
-    "file": "assets/script-DicpyzRt.js",
-    "name": "script",
-    "src": "../../../../../Volumes/GORD Portable Sto 1/AI Agent Storage/Hermes/workspace/drmortgageusa-blog-publisher/site/node_modules/vinext/dist/shims/script.js",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-S-ySWqyJ.js",
-      "_framework-CXnKph_e.js"
-    ]
-  },
-  "_CalculatorNumberInput-D4FNufV0.js": {
-    "file": "assets/CalculatorNumberInput-D4FNufV0.js",
-    "name": "CalculatorNumberInput",
-    "imports": [
-      "_rolldown-runtime-S-ySWqyJ.js",
-      "_framework-CXnKph_e.js"
-    ]
-  },
-  "_ScenarioDock-BUIZjH5_.js": {
-    "file": "assets/ScenarioDock-BUIZjH5_.js",
-    "name": "ScenarioDock",
-    "imports": [
-      "_rolldown-runtime-S-ySWqyJ.js",
-      "_scenario-store-BOvyoKqk.js",
-      "_framework-CXnKph_e.js",
-      "_link-C_9giiJ8.js"
-    ]
-  },
-  "_SiteAtmosphere-BQUd8fZL.js": {
-    "file": "assets/SiteAtmosphere-BQUd8fZL.js",
-    "name": "SiteAtmosphere",
-    "imports": [
-      "_rolldown-runtime-S-ySWqyJ.js",
-      "_framework-CXnKph_e.js"
-    ]
-  },
   "_framework-CXnKph_e.js": {
     "file": "assets/framework-CXnKph_e.js",
     "name": "framework",
@@ -68,92 +6,35 @@
       "_rolldown-runtime-S-ySWqyJ.js"
     ]
   },
-  "_image-CJKOxGFA.js": {
-    "file": "assets/image-CJKOxGFA.js",
+  "_image-CWQ_S_CB.js": {
+    "file": "assets/image-CWQ_S_CB.js",
     "name": "image",
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
       "_framework-CXnKph_e.js"
     ]
   },
-  "_lead-client-BL87Kwk4.js": {
-    "file": "assets/lead-client-BL87Kwk4.js",
+  "_lead-client-CBqtXkZ0.js": {
+    "file": "assets/lead-client-CBqtXkZ0.js",
     "name": "lead-client"
-  },
-  "_link-C_9giiJ8.js": {
-    "file": "assets/link-C_9giiJ8.js",
-    "name": "link",
-    "imports": [
-      "_rolldown-runtime-S-ySWqyJ.js",
-      "virtual:vinext-app-browser-entry",
-      "_framework-CXnKph_e.js"
-    ],
-    "dynamicImports": [
-      "../../../../../Volumes/GORD Portable Sto 1/AI Agent Storage/Hermes/workspace/drmortgageusa-blog-publisher/site/node_modules/vinext/dist/shims/router.js"
-    ]
-  },
-  "_rate-model-CU-0w1ht.js": {
-    "file": "assets/rate-model-CU-0w1ht.js",
-    "name": "rate-model"
   },
   "_rolldown-runtime-S-ySWqyJ.js": {
     "file": "assets/rolldown-runtime-S-ySWqyJ.js",
     "name": "rolldown-runtime"
   },
-  "_scenario-store-BOvyoKqk.js": {
-    "file": "assets/scenario-store-BOvyoKqk.js",
-    "name": "scenario-store"
-  },
-  "app/LiveRatesPanel.tsx": {
-    "file": "assets/LiveRatesPanel-OWD-Axdy.js",
-    "name": "LiveRatesPanel",
-    "src": "app/LiveRatesPanel.tsx",
+  "app/HomeInteractions.jsx": {
+    "file": "assets/HomeInteractions-CLW51Ko-.js",
+    "name": "HomeInteractions",
+    "src": "app/HomeInteractions.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
-      "_lead-client-BL87Kwk4.js",
-      "_rate-model-CU-0w1ht.js",
-      "_framework-CXnKph_e.js",
-      "_link-C_9giiJ8.js"
-    ]
-  },
-  "app/MortgageFlightDeck.tsx": {
-    "file": "assets/MortgageFlightDeck-Dyyz8xuR.js",
-    "name": "MortgageFlightDeck",
-    "src": "app/MortgageFlightDeck.tsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-S-ySWqyJ.js",
-      "_CalculatorNumberInput-D4FNufV0.js",
-      "_scenario-store-BOvyoKqk.js",
-      "_framework-CXnKph_e.js",
-      "_link-C_9giiJ8.js"
-    ]
-  },
-  "app/MortgagePathwaySection.tsx": {
-    "file": "assets/MortgagePathwaySection-CruogIVK.js",
-    "name": "MortgagePathwaySection",
-    "src": "app/MortgagePathwaySection.tsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-S-ySWqyJ.js",
-      "_framework-CXnKph_e.js",
-      "_link-C_9giiJ8.js"
-    ]
-  },
-  "app/PremiumProcess.tsx": {
-    "file": "assets/PremiumProcess-btqmojs0.js",
-    "name": "PremiumProcess",
-    "src": "app/PremiumProcess.tsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-S-ySWqyJ.js",
-      "_framework-CXnKph_e.js",
-      "_link-C_9giiJ8.js"
+      "_lead-client-CBqtXkZ0.js",
+      "_framework-CXnKph_e.js"
     ]
   },
   "app/ask-dr-mortgage/AskExperience.tsx": {
-    "file": "assets/AskExperience-UGNg-pvF.js",
+    "file": "assets/AskExperience-DDBeGuRc.js",
     "name": "AskExperience",
     "src": "app/ask-dr-mortgage/AskExperience.tsx",
     "isDynamicEntry": true,
@@ -163,7 +44,7 @@
     ]
   },
   "app/blog/BlogLibrary.tsx": {
-    "file": "assets/BlogLibrary-BK3lQd3g.js",
+    "file": "assets/BlogLibrary-DIFGcYhA.js",
     "name": "BlogLibrary",
     "src": "app/blog/BlogLibrary.tsx",
     "isDynamicEntry": true,
@@ -172,115 +53,137 @@
       "_framework-CXnKph_e.js"
     ]
   },
-  "app/blog/LatestBlogPosts.tsx": {
-    "file": "assets/LatestBlogPosts-BU-miZsB.js",
-    "name": "LatestBlogPosts",
-    "src": "app/blog/LatestBlogPosts.tsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-S-ySWqyJ.js",
-      "_framework-CXnKph_e.js"
-    ]
-  },
   "app/contact/ContactForm.tsx": {
-    "file": "assets/ContactForm-CVY0GrLp.js",
+    "file": "assets/ContactForm-C1WtqG-n.js",
     "name": "ContactForm",
     "src": "app/contact/ContactForm.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
-      "_lead-client-BL87Kwk4.js",
+      "_lead-client-CBqtXkZ0.js",
       "_framework-CXnKph_e.js"
     ]
   },
   "app/down-payment-assistance/DpaCheck.tsx": {
-    "file": "assets/DpaCheck-DauJTJ5Y.js",
+    "file": "assets/DpaCheck-Dipb32X-.js",
     "name": "DpaCheck",
     "src": "app/down-payment-assistance/DpaCheck.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
-      "_lead-client-BL87Kwk4.js",
+      "_lead-client-CBqtXkZ0.js",
       "_framework-CXnKph_e.js"
     ]
   },
-  "app/down-payment-assistance/DpaRateTracker.tsx": {
-    "file": "assets/DpaRateTracker-BMcGNk20.js",
-    "name": "DpaRateTracker",
-    "src": "app/down-payment-assistance/DpaRateTracker.tsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-S-ySWqyJ.js",
-      "_framework-CXnKph_e.js",
-      "_link-C_9giiJ8.js"
-    ]
-  },
   "app/faq/FaqLibrary.tsx": {
-    "file": "assets/FaqLibrary-qrUug7kv.js",
+    "file": "assets/FaqLibrary-DrS3mb_L.js",
     "name": "FaqLibrary",
     "src": "app/faq/FaqLibrary.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
       "_framework-CXnKph_e.js",
-      "_link-C_9giiJ8.js"
+      "node_modules/vinext/dist/shims/link.js"
     ]
   },
   "app/get-started/PathFinder.tsx": {
-    "file": "assets/PathFinder-238-9nSY.js",
+    "file": "assets/PathFinder-CfR5juRr.js",
     "name": "PathFinder",
     "src": "app/get-started/PathFinder.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
-      "_ScenarioDock-BUIZjH5_.js",
-      "_SiteAtmosphere-BQUd8fZL.js",
-      "_lead-client-BL87Kwk4.js",
-      "_image-CJKOxGFA.js",
+      "_lead-client-CBqtXkZ0.js",
+      "_image-CWQ_S_CB.js",
       "_framework-CXnKph_e.js",
-      "_link-C_9giiJ8.js"
+      "node_modules/vinext/dist/shims/link.js"
     ]
   },
   "app/tools/HelocCalculator.tsx": {
-    "file": "assets/HelocCalculator-BkI4xo_6.js",
+    "file": "assets/HelocCalculator-DQDygRl_.js",
     "name": "HelocCalculator",
     "src": "app/tools/HelocCalculator.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
-      "_CalculatorNumberInput-D4FNufV0.js",
-      "_scenario-store-BOvyoKqk.js",
       "_framework-CXnKph_e.js"
     ]
   },
   "app/tools/MortgageStudio.tsx": {
-    "file": "assets/MortgageStudio-CEGmNXdH.js",
+    "file": "assets/MortgageStudio-CCjI_y3E.js",
     "name": "MortgageStudio",
     "src": "app/tools/MortgageStudio.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
-      "_CalculatorNumberInput-D4FNufV0.js",
-      "_lead-client-BL87Kwk4.js",
-      "_rate-model-CU-0w1ht.js",
-      "_scenario-store-BOvyoKqk.js",
       "app/tools/HelocCalculator.tsx",
+      "_lead-client-CBqtXkZ0.js",
       "_framework-CXnKph_e.js"
     ]
   },
   "app/va-loans-orlando/VaReviewForm.tsx": {
-    "file": "assets/VaReviewForm-JhQCpYBu.js",
+    "file": "assets/VaReviewForm-D-aM9RQQ.js",
     "name": "VaReviewForm",
     "src": "app/va-loans-orlando/VaReviewForm.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
-      "_lead-client-BL87Kwk4.js",
+      "_lead-client-CBqtXkZ0.js",
+      "_framework-CXnKph_e.js"
+    ]
+  },
+  "node_modules/vinext/dist/shims/layout-segment-context.js": {
+    "file": "assets/layout-segment-context-D3Q4hsve.js",
+    "name": "layout-segment-context",
+    "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "virtual:vinext-app-browser-entry",
+      "_framework-CXnKph_e.js"
+    ]
+  },
+  "node_modules/vinext/dist/shims/link.js": {
+    "file": "assets/link-CNUq8GgZ.js",
+    "name": "link",
+    "src": "node_modules/vinext/dist/shims/link.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "virtual:vinext-app-browser-entry",
+      "_framework-CXnKph_e.js"
+    ],
+    "dynamicImports": [
+      "node_modules/vinext/dist/shims/router.js"
+    ]
+  },
+  "node_modules/vinext/dist/shims/router.js": {
+    "file": "assets/router-BLJ-8isW.js",
+    "name": "router",
+    "src": "node_modules/vinext/dist/shims/router.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "virtual:vinext-app-browser-entry",
+      "_framework-CXnKph_e.js",
+      "node_modules/vinext/dist/shims/link.js"
+    ],
+    "dynamicImports": [
+      "_framework-CXnKph_e.js"
+    ]
+  },
+  "node_modules/vinext/dist/shims/script.js": {
+    "file": "assets/script-BkrsmaeE.js",
+    "name": "script",
+    "src": "node_modules/vinext/dist/shims/script.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
       "_framework-CXnKph_e.js"
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "assets/index-Em3Ha8WJ.js",
+    "file": "assets/index-BX5se7-l.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
@@ -289,28 +192,21 @@
       "_framework-CXnKph_e.js"
     ],
     "dynamicImports": [
-      "app/LiveRatesPanel.tsx",
       "app/blog/BlogLibrary.tsx",
+      "node_modules/vinext/dist/shims/layout-segment-context.js",
       "app/down-payment-assistance/DpaCheck.tsx",
       "app/tools/MortgageStudio.tsx",
       "app/get-started/PathFinder.tsx",
       "app/faq/FaqLibrary.tsx",
       "app/va-loans-orlando/VaReviewForm.tsx",
-      "app/PremiumProcess.tsx",
-      "../../../../../Volumes/GORD Portable Sto 1/AI Agent Storage/Hermes/workspace/drmortgageusa-blog-publisher/site/node_modules/vinext/dist/shims/script.js",
       "virtual:vinext-app-browser-entry",
-      "app/MortgagePathwaySection.tsx",
+      "node_modules/vinext/dist/shims/script.js",
       "app/tools/HelocCalculator.tsx",
       "app/ask-dr-mortgage/AskExperience.tsx",
+      "app/HomeInteractions.jsx",
       "app/contact/ContactForm.tsx",
-      "app/MortgageFlightDeck.tsx",
-      "_image-CJKOxGFA.js",
-      "app/down-payment-assistance/DpaRateTracker.tsx",
-      "_link-C_9giiJ8.js",
-      "app/blog/LatestBlogPosts.tsx",
-      "../../../../../Volumes/GORD Portable Sto 1/AI Agent Storage/Hermes/workspace/drmortgageusa-blog-publisher/site/node_modules/vinext/dist/shims/layout-segment-context.js",
-      "_ScenarioDock-BUIZjH5_.js",
-      "_SiteAtmosphere-BQUd8fZL.js"
+      "_image-CWQ_S_CB.js",
+      "node_modules/vinext/dist/shims/link.js"
     ]
   }
 }

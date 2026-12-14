@@ -37,7 +37,7 @@ export default function VaLoansPage() {
     <PageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
-      <PageHero eyebrow={page.eyebrow} title={page.hero_title} body={page.hero_lead}>
+      <PageHero eyebrow="From one veteran to another" title="VA loans in" accent="Orlando." scene="usa" body={page.hero_lead}>
         <a className="button button-gold" href={page.primary_cta[1]}>{page.primary_cta[0]}</a>
         <a className="button button-outline-light" href={page.secondary_cta[1]}>{page.secondary_cta[0]}</a>
         <a className="va-hero-guide" href={page.support_cta[1]}>{page.support_cta[0]} <span aria-hidden="true">→</span></a>

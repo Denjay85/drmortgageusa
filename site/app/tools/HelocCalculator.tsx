@@ -1,4 +1,5 @@
 "use client";
+import {QuoteRate, useQuoteRate} from "./QuoteRate";
 
 import { useEffect, useMemo, useState } from "react";
 import CalculatorNumberInput from "../CalculatorNumberInput";
@@ -25,7 +26,8 @@ export default function HelocCalculator() {
   const [maxCltv, setMaxCltv] = useState(80);
   const [requestedLine, setRequestedLine] = useState(75000);
   const [drawAmount, setDrawAmount] = useState(50000);
-  const [rate, setRate] = useState(8.25);
+  const rateQuote = useQuoteRate();
+  const rate = rateQuote.value;
   const [repaymentYears, setRepaymentYears] = useState(20);
 
   useEffect(() => {
@@ -35,7 +37,6 @@ export default function HelocCalculator() {
       setHomeValue(saved.homePrice);
       setRequestedLine(saved.downPayment);
       setDrawAmount(saved.downPayment);
-      setRate(saved.rate);
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);
@@ -80,11 +81,7 @@ export default function HelocCalculator() {
           </label>
         </div>
 
-        <label className="field range-field">
-          <span><b>Illustrative variable rate</b><strong>{rate.toFixed(2)}%</strong></span>
-          <input type="range" min="4" max="18" step="0.05" value={rate} onChange={(event) => setRate(Number(event.target.value))} />
-        </label>
-
+        <QuoteRate label="Your variable rate (%)" quote={rateQuote} variable />
         <div className="field-grid">
           <label className="field">
             <span>Modeled maximum combined LTV</span>
@@ -128,12 +125,12 @@ export default function HelocCalculator() {
           <div><dt>Total estimated equity</dt><dd>{money.format(result.equity)}</dd></div>
           <div><dt>Equity inside modeled limit</dt><dd>{money.format(result.lendableEquity)}</dd></div>
           <div><dt>Modeled initial draw</dt><dd>{money.format(result.modeledDraw)}</dd></div>
-          <div><dt>Interest-only payment at {rate.toFixed(2)}%</dt><dd>{money.format(result.interestOnly)}/mo</dd></div>
-          <div><dt>{repaymentYears}-year amortizing illustration</dt><dd>{money.format(result.amortizing)}/mo</dd></div>
+          {rateQuote.valid ? <><div><dt>Interest-only payment</dt><dd>{money.format(result.interestOnly)}/mo</dd></div>
+          <div><dt>{repaymentYears}-year amortizing illustration</dt><dd>{money.format(result.amortizing)}/mo</dd></div></> : <div><dt>Monthly payments</dt><dd>Enter your rate</dd></div>}
         </dl>
 
         <div className="heloc-caution">
-          <strong>Why am I showing two payments?</strong>
+          <strong>How could the payment change?</strong>
           <p>Many HELOCs begin with a draw period and later move into repayment. The rate is commonly variable, so the actual payment can change. Before deciding, review the index, margin, fees, draw period, and repayment terms.</p>
         </div>
       </section>

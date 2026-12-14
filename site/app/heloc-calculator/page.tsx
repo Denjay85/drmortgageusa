@@ -12,10 +12,7 @@ export const metadata: Metadata = {
 export default function HelocCalculatorPage() {
   return (
     <PageShell>
-      <PageHero
-        eyebrow="HELOC & home equity calculator"
-        title="How much equity could you use, and what might the payment look like?"
-        body="Enter the home value, current mortgage, amount you want to borrow, and an estimated rate. You will see the possible line, starting draw, and two ways the payment could behave."
+      <PageHero eyebrow="DR. Mortgage USA  /  Florida" title="Estimate your" accent="HELOC payment." scene="home" body="Enter the home value, current mortgage, amount you want to borrow, and an estimated rate. You will see the possible line, starting draw, and two ways the payment could behave."
       >
         <Link className="button button-gold" href="#calculator">Open the HELOC calculator</Link>
         <Link className="button button-outline-light" href="/mortgage-options#equity">Compare equity options</Link>

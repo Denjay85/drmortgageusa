@@ -30,10 +30,7 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(dennisProfilePageSchema) }}
       />
-      <PageHero
-        eyebrow="Meet Dennis Ross"
-        title="Mortgage decisions get easier when somebody takes the time to listen."
-        body="I am Dennis Ross, a Navy veteran and Florida mortgage broker. I help people understand the numbers, compare their real options, and make the next move with confidence."
+      <PageHero eyebrow="Navy veteran · Florida mortgage broker" title="Meet" accent="Dennis Ross." scene="palm" body="I’m Dennis Ross, a Florida mortgage broker and Navy veteran. Before we get into a loan application, I want to hear what you’re trying to do and what you’re comfortable spending."
       >
         <Link className="button button-gold" href="/contact">Talk with Dennis</Link>
         <Link className="button button-outline-light" href="/get-started">Build my plan first</Link>
@@ -59,7 +56,7 @@ export default function AboutPage() {
           <div className="about-copy">
             <p className="eyebrow">The person behind the brand</p>
             <h2>Clear answers matter most when the decision feels heavy.</h2>
-            <p>I served five years on active duty with two combat deployments and continued in the Navy Reserve, totaling fifteen years of military service.</p>
+            <p>I’ve served 16 years in the military between active duty and the Navy Reserve. Five of those years were on active duty, including two combat deployments.</p>
             <p>After active duty, I earned a master’s degree in social work and built a career helping people navigate major life decisions. I entered the mortgage industry in 2020 with the same mindset: stay disciplined, stay accurate, and help people remain calm when the pressure is real.</p>
             <p>Mortgage conversations are personal. You may be buying your first place, looking for more room, using a VA benefit, refinancing, or trying to understand how self-employed income looks on paper. My job is to meet you where you are and make the next step feel clear.</p>
             <p>I am based in Greater Orlando and work with borrowers across Florida. We start with what you are trying to accomplish, the payment you can live with, and what needs to happen next. You will get a straight answer, even when the right answer is to wait.</p>

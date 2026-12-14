@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import { submitLead } from "../lead-client";
-import { secureApplicationUrl } from "../site-components";
+import {secureApplicationUrl} from "../site-components";
 
 type Goal = "purchase" | "refinance" | "equity" | "research";
 
@@ -44,7 +44,7 @@ type QuizStep = {
 const goalStep: QuizStep = {
   id: "goal",
   key: "goal",
-  eyebrow: "Choose the conversation you actually need",
+  eyebrow: "Your goal",
   title: "What are you trying to accomplish?",
   choices: [
     { label: "Buy a property", detail: "First home, next home, relocation, second home, or investment", value: "purchase" },
@@ -410,6 +410,7 @@ function summaryFor(answers: Answers) {
       ["Objective", answerLabel("refinanceGoal", answers.refinanceGoal)],
       ["Current mortgage", answerLabel("currentLoan", answers.currentLoan)],
       ["Ownership horizon", answerLabel("propertyHorizon", answers.propertyHorizon)],
+      ["Timeline", answerLabel("refinanceTimeline", answers.refinanceTimeline)],
     ];
   }
   if (answers.goal === "equity") {
@@ -418,6 +419,7 @@ function summaryFor(answers: Answers) {
       ["Intended use", answerLabel("equityUse", answers.equityUse)],
       ["Priority", answerLabel("equityPriority", answers.equityPriority)],
       ["Estimated amount", answerLabel("equityAmount", answers.equityAmount)],
+      ["Timeline", answerLabel("equityTimeline", answers.equityTimeline)],
     ];
   }
   if (answers.goal === "purchase") {
@@ -426,6 +428,7 @@ function summaryFor(answers: Answers) {
       ["Purchase type", answerLabel("purchaseType", answers.purchaseType)],
       ["Financing profile", answerLabel("financingProfile", answers.financingProfile)],
       ["Price range", answerLabel("priceRange", answers.priceRange)],
+      ["Timeline", answerLabel("purchaseTimeline", answers.purchaseTimeline)],
     ];
   }
   return [
@@ -452,6 +455,14 @@ export default function PathFinder() {
   const contactStep = Boolean(answers.goal) && stepIndex >= flow.length;
   const currentStep = contactStep ? null : flow[stepIndex] || goalStep;
   const progress = Math.min(100, ((stepIndex + 1) / totalSteps) * 100);
+
+  useLayoutEffect(() => {
+    const heading = document.querySelector<HTMLElement>("#path-step-title, .path-result h1");
+    if (!heading) return;
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+    if (window.scrollY > 90) window.scrollTo({top:0,behavior:'instant'});
+  }, [stepIndex, complete]);
 
   const choose = (key: AnswerKey, value: string) => {
     if (key === "goal") {
@@ -483,7 +494,7 @@ export default function PathFinder() {
             <div key={label}><span>{label}</span><strong>{value}</strong></div>
           ))}
         </div>
-        <div className="preview-note">{preview ? "Preview test complete. No lead was saved or sent." : "Your answers and contact preferences were received, so we can pick up from the same place when we talk."}</div>
+        <div className="preview-note">{preview ? "Your plan is ready. No contact information was sent." : "Your answers and contact preferences were received, so we can pick up from the same place when we talk."}</div>
         <div className="hero-actions">
           <Link className="button button-gold" href="/contact">Talk this through with Dennis</Link>
           <Link className="button button-outline-navy" href={result.toolHref}>{result.toolLabel}</Link>
@@ -497,14 +508,14 @@ export default function PathFinder() {
   return (
     <section className="path-finder-card" aria-labelledby="path-step-title">
       <div className="path-progress-row">
-        <span>Build my mortgage plan</span>
-        <strong>{answers.goal ? `Step ${stepIndex + 1} of ${totalSteps}` : "Choose a starting point"}</strong>
+        <span>{answers.goal && stepIndex ? goalLabels[answers.goal]+" plan" : "Build my mortgage plan"}</span>
+        <strong>{answers.goal ? `Step ${stepIndex + 1} of ${totalSteps}` : "Step 1"}</strong>
       </div>
       <div className="path-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></div>
       {answers.goal ? (
         <div className="path-branch-context">
           <span>{goalLabels[answers.goal]} path</span>
-          <small>The next questions are only about this goal.</small>
+          <small></small>
         </div>
       ) : null}
       <div className="path-question" key={currentStep?.id || "contact"}>
@@ -513,7 +524,7 @@ export default function PathFinder() {
         {!contactStep && currentStep ? (
           <div className="choice-grid">
             {currentStep.choices.map((choice) => (
-              <button type="button" className="choice-card" onClick={() => choose(currentStep.key, choice.value)} key={choice.value}>
+              <button type="button" aria-pressed={answers[currentStep.key]===choice.value} data-goal={currentStep.key==="goal"?choice.value:undefined} className="choice-card" onClick={() => choose(currentStep.key, choice.value)} key={choice.value}>
                 <span>{choice.label}</span>
                 <small>{choice.detail}</small>
                 <b aria-hidden="true">→</b>
@@ -550,6 +561,8 @@ export default function PathFinder() {
               setSubmitting(false);
             }
           }}>
+            <p className="preview-line">You can see your plan now or ask me to follow up.</p>
+            <button type="button" className="text-link" onClick={()=>{setPreview(true);setComplete(true)}}>See my plan now →</button>
             <div className="field-grid">
               <label className="field"><span>First name</span><input name="firstName" type="text" autoComplete="given-name" required /></label>
               <label className="field"><span>Email</span><input name="email" type="email" autoComplete="email" required /></label>

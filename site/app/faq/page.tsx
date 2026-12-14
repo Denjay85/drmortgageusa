@@ -13,10 +13,7 @@ export const metadata: Metadata = {
 export default function FaqPage() {
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Mortgage FAQ"
-        title="Ask the question you think you should already know the answer to."
-        body="You are not supposed to know all of this already. Search for a plain-language answer, see what depends on your actual situation, and reach out when the general answer is not enough."
+      <PageHero eyebrow="From the desk of Dennis Ross" title="Mortgage questions," accent="answered." scene="meeting" body="You are not supposed to know all of this already. Search for a plain-language answer, see what depends on your actual situation, and reach out when the general answer is not enough."
       >
         <Link className="button button-gold" href="#faq-library">Search the answers</Link>
         <Link className="button button-outline-light" href="/contact">Ask Dennis directly</Link>

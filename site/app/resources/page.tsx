@@ -30,10 +30,7 @@ const featuredTools = [
 export default function ResourcesPage() {
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Resources"
-        title="Start with the mortgage question that is already on your mind."
-        body="I built these guides, calculators, and answers around the Florida mortgage questions that can change a payment, an approval, or a contract."
+      <PageHero eyebrow="DR. Mortgage USA  /  Florida" title="Florida mortgage" accent="resources." scene="desk" body="I built these guides, calculators, and answers around the Florida mortgage questions that can change a payment, an approval, or a contract."
       >
         <Link className="button button-gold" href="/blog">Search the blog</Link>
         <Link className="button button-outline-light" href="/tools">Open the calculators</Link>

@@ -12,10 +12,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Talk with Dennis"
-        title="Tell me what you are trying to figure out."
-        body="Use this short form for a general mortgage question or planning conversation. Please keep Social Security numbers, bank details, and other sensitive information inside the secure application."
+      <PageHero eyebrow="Ask a mortgage question" title="Talk with" accent="Dennis." scene="meeting" body="Use this short form for a general mortgage question or planning conversation. Please keep Social Security numbers, bank details, and other sensitive information inside the secure application."
       />
       <section className="section">
         <div className="shell contact-grid">
