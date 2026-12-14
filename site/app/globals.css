@@ -2476,13 +2476,174 @@ input[type="checkbox"] {
   padding: 8px 12px;
   background: #ffc4600a;
 }
-.dpa-rate-board-heading,
 .legal-content,
 .ask-privacy-copy {
   max-width: 830px;
 }
+.dpa-rate-board-heading,
+.dpa-rate-summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 18px;
+}
+.dpa-rate-board-heading {
+  align-items: end;
+}
+.dpa-rate-board-heading [role="status"],
+.dpa-rate-summary span {
+  color: var(--mint);
+  font-size: 14px;
+  font-weight: 600;
+}
+.dpa-rate-board-heading [role="status"] {
+  padding-bottom: 4px;
+}
+.dpa-source-note {
+  font-size: 16px;
+  margin: 14px 0 24px;
+}
+.dpa-source-note strong {
+  color: var(--white);
+}
+.dpa-rate-layout {
+  display: grid;
+  grid-template-columns: minmax(258px, 28%) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 40px);
+  align-items: start;
+}
+.dpa-program-select {
+  display: none;
+}
+.dpa-rate-tabs {
+  display: grid;
+  gap: 8px;
+}
+.dpa-rate-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 54px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  text-align: left;
+  font-weight: 600;
+  padding: 12px 16px;
+}
+.dpa-rate-tabs button span {
+  font-size: 19px;
+}
+.dpa-rate-tabs button[aria-pressed="true"] {
+  color: #071828;
+  background: var(--gold);
+}
+.dpa-rate-panel {
+  padding: 22px clamp(16px, 2.3vw, 32px) 14px;
+  border: 1px solid #aac6e039;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #14314e, #091c30);
+}
+.dpa-rate-panel p {
+  margin: 5px 0 18px;
+  font-size: 15px;
+}
+.dpa-rate-panel :is(th, td) {
+  border: 0;
+  min-width: 0;
+  background: none;
+  color: var(--white);
+  padding: 0;
+}
+.dpa-rate-panel th {
+  font-weight: 500;
+  padding-right: 10px;
+}
+.dpa-rate-panel thead th {
+  font: 700 12px DM, sans-serif;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-bottom: 8px;
+}
+.dpa-rate-panel tr > :last-child {
+  text-align: right;
+  padding-right: 0;
+  white-space: nowrap;
+}
+.dpa-rate-panel tbody tr {
+  border-top: 1px solid var(--line);
+}
+.dpa-rate-panel :is(td, tbody th) {
+  padding-block: 10px;
+}
+.dpa-rate-panel td {
+  font: 700 22px DM, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.dpa-rate-panel small {
+  display: block;
+  font-size: 13px;
+  color: var(--soft);
+}
 .dpa-rate-notice {
-  margin: 20px 0;
+  margin-top: 22px;
+  font-size: 15px;
+}
+.dpa-rate-notice strong {
+  color: var(--mint);
+  margin-right: 10px;
+}
+.dpa-rate-panel > small {
+  margin: 4px 0 8px;
+}
+.dpa-source-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  max-width: 100%;
+  font-size: 14px;
+  margin: 18px 0 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 800px) {
+  .dpa-rate-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .dpa-rate-tabs {
+    display: none;
+  }
+  .dpa-program-select {
+    display: grid;
+    gap: 7px;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .dpa-rate-panel {
+    font-size: 14px;
+    padding: 16px 14px 8px;
+  }
+  .dpa-rate-panel td {
+    font-size: 18px;
+  }
+  .dpa-rate-panel thead th {
+    font-size: 11px;
+  }
+  .dpa-rate-panel p,
+  .dpa-source-note {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .dpa-rate-summary {
+    gap: 2px;
+  }
+  .dpa-rate-notice strong {
+    display: block;
+  }
 }
 .faq-item {
   padding: 20px 0;

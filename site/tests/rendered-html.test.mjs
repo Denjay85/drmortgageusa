@@ -211,6 +211,10 @@ test("renders the blog, DPA, and HELOC destinations", async () => {
   const dpaResponse = await render("/dpa");
   const dpaHtml = await dpaResponse.text();
   assert.match(dpaHtml, /View the official Florida Housing rate sheet/);
+  assert.match(dpaHtml, /Checking the official rate sheet/);
+  assert.match(dpaHtml, /Florida Housing Finance Corporation publishes these program rates without APRs\./);
+  assert.match(dpaHtml, /Home1st Lending quotes are separate\./);
+  assert.match(dpaHtml, /href="https:\/\/www\.ehousingplus\.com\/homeownership\/florida-housing-finance-corporation\/program-highlights\/"/);
   assert.doesNotMatch(dpaHtml, /July 15, 2026|7\.000%|7\.500%/);
   assert.match(dpaHtml, /Program lock rates are not ordinary retail rate quotes/);
 });
