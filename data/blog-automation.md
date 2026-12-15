@@ -118,7 +118,7 @@ If a prior run staged a complete draft but failed before publication:
 79. ✅ Closing Disclosure payment went up in Orlando, how to trace which estimate changed (published and live-verified 2026-12-05)
 80. ✅ Mortgage payoff quote vs principal balance in Florida, what to check before selling (published and live-verified 2026-12-08)
 81. ✅ Refinance break-even in Florida, how to compare closing costs and time in the home (published and live-verified 2026-12-11)
-82. ☐ Orlando condo dues vs reserves, what the budget can tell a buyer before the offer (pending live verification, staged 2026-12-14; `/blog/orlando-condo-dues-vs-reserves`)
+82. ✅ Orlando condo dues vs reserves, what the budget can tell a buyer before the offer (published and live-verified 2026-12-14)
 83. ☐ Buying an Orlando resale home with leased solar panels, documents to collect before underwriting
 
 Queue extension November 20, 2026: prior 77 topics exhausted. November 20 Scout/Scribe and the content calendar informed the payment reconciliation and refinance decision angles. Other topics fill bounded gaps in the current archive; future drafts require their own primary-source checks.
