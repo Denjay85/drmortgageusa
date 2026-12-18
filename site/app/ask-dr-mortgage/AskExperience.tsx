@@ -1,5 +1,6 @@
 "use client";
 
+import GuideSearch from "../blog/GuideSearch";
 import { useEffect, useRef, useState } from "react";
 
 type Guide = { id: string; title: string; url?: string; description?: string; category?: string; date?: string; heading?: string; excerpt?: string; section?: number };
@@ -53,16 +54,9 @@ export default function AskExperience() {
   const [question, setQuestion] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
   const [conversationId, setConversationId] = useState("");
-  const [guides, setGuides] = useState<Guide[]>([]);
-  const [matches, setMatches] = useState<Guide[]>([]);
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("All guides");
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState("");
-  const [libraryFailed, setLibraryFailed] = useState(false);
-  const [searchFailed, setSearchFailed] = useState(false);
-  const [searching, setSearching] = useState(false);
   const inFlight = useRef(false);
   const controller = useRef<AbortController | null>(null);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -74,29 +68,21 @@ export default function AskExperience() {
       .then((data) => { if (active) { setTurns(data.turns || []); setConversationId(data.id || ""); } })
       .catch(() => { if (active) setNotice("Your previous conversation could not load. Refresh to try again."); })
       .finally(() => { if (active) setLoading(false); });
-    api<{ articles: Guide[] }>("library")
-      .then((data) => { if (active) setGuides(data.articles || []); })
-      .catch(() => { if (active) setLibraryFailed(true); });
     const initial = new URLSearchParams(window.location.search).get("question");
     void Promise.resolve().then(() => {
       if (!active) return;
       if (initial) setQuestion(initial.slice(0, 1200));
-      if (window.location.hash === "#library") setTab("library");
+      else {
+        try {
+          const draft = JSON.parse(sessionStorage.getItem("guideDraft") || "null");
+          sessionStorage.removeItem("guideDraft");
+          if (draft && Date.now()-draft.time<60000) setQuestion(draft.text.slice(0,220));
+        } catch { /* No local draft. */ }
+      }
+      if (window.location.hash === "#library" || window.history.state?.guideSearch?.compact) setTab("library");
     });
     return () => { active = false; controller.current?.abort(); };
   }, []);
-
-  useEffect(() => {
-    if (!search.trim()) return;
-    const abort = new AbortController();
-    const timer = setTimeout(() => {
-      api<{ results: Guide[] }>(`search?q=${encodeURIComponent(search)}`, { signal: abort.signal })
-        .then((data) => { if (!abort.signal.aborted) setMatches(data.results || []); })
-        .catch(() => { if (!abort.signal.aborted) setSearchFailed(true); })
-        .finally(() => { if (!abort.signal.aborted) setSearching(false); });
-    }, 220);
-    return () => { clearTimeout(timer); abort.abort(); };
-  }, [search]);
 
   useEffect(() => { if (turns.length) end.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [turns]);
 
@@ -131,7 +117,6 @@ export default function AskExperience() {
     void api("events", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "article_click", questionId: reply.id, articleId: guide.id }), keepalive: true }).catch(() => {});
   }
 
-  const visible = (search.trim() ? matches : guides).filter((guide) => category === "All guides" || guide.category === category);
   return <section className="section ask-mortgage-section">
     <div className="shell">
       <div className="ask-tabs" role="tablist" aria-label="Ask Dr. Mortgage">
@@ -165,13 +150,7 @@ export default function AskExperience() {
         </form>
         <p className="ask-disclosure">Answers come from Dennis’s guides, not a live chat with Dennis. Resume this conversation on this browser for seven days. Questions and feedback are saved for research, with a 90-day retention period. Please leave out names, account numbers, and private details. <a href="/ask-dr-mortgage/privacy">Privacy and saved questions</a></p>
       </div> : <div id="guides-panel" role="tabpanel" aria-labelledby="guides-tab" className="ask-panel">
-        <h2>Browse Dennis’s guides.</h2><p>{guides.length ? `${guides.length} published guides, connected to the live blog library.` : "Guides from the live DR. Mortgage USA blog."}</p>
-        <label className="ask-search-label" htmlFor="ask-guide-search">Search the library</label><input id="ask-guide-search" type="search" value={search} maxLength={1200} onChange={(event) => { setSearch(event.target.value); setMatches([]); setSearchFailed(false); setSearching(!!event.target.value.trim()); }} placeholder="Search the way you’d ask the question" />
-        <div className="ask-categories">{["All guides", "Buying", "VA loans", "Self-employed", "Homeownership", "Market strategy"].map((name) => <button type="button" aria-pressed={category === name} key={name} onClick={() => setCategory(name)}>{name}</button>)}</div>
-        {(libraryFailed || searchFailed) && <p role="alert" className="ask-error">The guides could not load. Please try again, or <a href="/blog">browse the blog directly</a>.</p>}
-        {searching && <p role="status">Searching the guides…</p>}
-        <div className="ask-guide-grid">{visible.map((guide) => <article key={`${guide.id}-${guide.section}`}><p className="eyebrow">{guide.category}</p><h3><a href={guideUrl(guide)}>{guide.title}</a></h3>{guide.heading && <small>Found in: {guide.heading}</small>}<p>{guide.excerpt || guide.description}</p><a href={guideUrl(guide)}>Read the guide →</a></article>)}</div>
-        {!searching && !libraryFailed && !searchFailed && guides.length > 0 && !visible.length && <p>No matching guides yet. Try a different search or ask your question.</p>}
+        <GuideSearch onAsk={(text) => {setQuestion(text); setTab("ask"); requestAnimationFrame(()=>input.current?.focus());}} />
       </div>}
     </div>
   </section>;

@@ -24,7 +24,7 @@ from flask_compress import Compress
 import mimetypes
 
 from update_rates import MND_URL, fetch_mnd_snapshot, snapshot_is_fresh
-from site_presentation import shared_chrome, metadata as page_metadata, article_content, privacy_content, service_form
+from site_presentation import shared_chrome, metadata as page_metadata, article_content, indexed_article, privacy_content, service_form
 from scripts.generate_service_pages import PAGES as SERVICE_PAGES, RELATED_GUIDES
 
 from ask_mortgage import blueprint as ask_mortgage_blueprint
@@ -1398,13 +1398,13 @@ def refiwatch_lead_submit():
 def _meta_content(document, key):
     escaped = re.escape(key)
     patterns = [
-        rf'<meta[^>]+(?:name|property)=["\']{escaped}["\'][^>]+content=["\']([^"\']*)["\']',
-        rf'<meta[^>]+content=["\']([^"\']*)["\'][^>]+(?:name|property)=["\']{escaped}["\']',
+        rf'<meta[^>]+(?:name|property)=["\']{escaped}["\'][^>]+content=(["\'])(.*?)\1',
+        rf'<meta[^>]+content=(["\'])(.*?)\1[^>]+(?:name|property)=["\']{escaped}["\']',
     ]
     for pattern in patterns:
         match = re.search(pattern, document, re.IGNORECASE)
         if match:
-            return html_lib.unescape(match.group(1)).strip()
+            return html_lib.unescape(match.group(2)).strip()
     return ''
 
 
@@ -1556,6 +1556,12 @@ def blog_archive_api():
                 'category': _blog_category(title, description),
                 'url': url,
             })
+            if request.args.get('passages') == '1':
+                try:
+                    posts[-1]['passages'] = indexed_article(document)[1]
+                except ValueError:
+                    app.logger.warning('Could not index blog guide %s', slug)
+                    posts[-1]['passages'] = []
     except Exception as error:
         app.logger.error(f'Blog archive API failed: {error}')
         return jsonify({'posts': [], 'syncedAt': None, 'source': '/blog'}), 503

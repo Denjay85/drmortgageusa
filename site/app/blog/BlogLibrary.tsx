@@ -1,6 +1,7 @@
 "use client";
-import { useState, useEffect } from "react";
-import { blogPosts, type BlogPost } from "./posts";
+import { useState, useEffect, useMemo } from "react";
+import { blogPosts } from "./posts";
+import { buildIndex, search, type Guide } from "./search";
 const pictures = {
   Buying: "palm",
   "VA loans": "usa",
@@ -36,81 +37,42 @@ function format(date: string, monthOnly = false) {
         day: monthOnly ? undefined : "numeric",
       });
 }
-function terms(q: string) {
-  return q
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter(
-      (w) =>
-        w.length > 1 &&
-        !"in to for this does what how my will and or of the can is on an use do who are me with why if would could want make should much need your you have"
-          .split(" ")
-          .includes(w),
-    );
-}
-export default function BlogLibrary({ full = false }: { full?: boolean }) {
-  const [posts, setPosts] = useState(blogPosts);
+export default function BlogLibrary() {
+  const [posts, setPosts] = useState<Guide[]>(blogPosts);
+  const [fullText, setFullText] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/blog", { cache: "no-store", signal: controller.signal })
+    fetch(fullText ? "/api/blog?passages=1" : "/api/blog", {
+      cache: "no-store",
+      signal: controller.signal,
+    })
       .then((r) => r.json())
-      .then(({ posts }: { posts: BlogPost[] }) => {
+      .then(({ posts }: { posts: Guide[] }) => {
         const safe = posts.filter((p) => /^\/blog\/[\w-]+$/.test(p.url));
         if (safe.length) setPosts(safe);
       })
       .catch(() => {
-        /* Keep the exported library available offline. */
+        /* The exported guide listings still work offline. */
       });
     return () => controller.abort();
-  }, []);
-  const size = full ? 12 : 3,
-    Title = full ? "h1" : "h2";
-  const [limit, setLimit] = useState(size),
-    [filter, setFilter] = useState("Latest"),
-    [month, setMonth] = useState(""),
-    [q, setQ] = useState("");
-  const [question, setQuestion] = useState(""),
-    [draft, setDraft] = useState("");
-  const matches = posts.filter(
-    (p) =>
-      (filter === "Latest" || filter === category(p.url)) &&
-      (!month || format(p.date, true) === month) &&
-      terms(q).every((t) =>
-        [p.title, p.description, p.url, category(p.url)]
-          .join(" ")
-          .toLowerCase()
-          .includes(t),
-      ),
+  }, [fullText]);
+  const size = 3;
+  const [limit, setLimit] = useState(size);
+  const [filter, setFilter] = useState("Latest");
+  const [q, setQ] = useState("");
+  const [question, setQuestion] = useState("");
+  const [draft, setDraft] = useState("");
+  const index = useMemo(() => buildIndex(posts), [posts]);
+  function ranked(text: string) {
+    return search(index, text).map(({ post, hits }) => ({
+      ...post,
+      url: post.url + (hits[0] ? "#" + hits[0].id : ""),
+    }));
+  }
+  const matches = ranked(q).filter(
+    (p) => filter === "Latest" || category(p.url) === filter,
   );
-  const preferred = /\bva\b.*(twice|reuse|again|second|more than once)/i.test(
-    question,
-  )
-    ? "va-loan-entitlement-more-than-once-florida"
-    : /cash to close|closing costs/i.test(question)
-      ? "closing-costs-florida-explained-2026"
-      : /escrow/i.test(question)
-        ? "florida-escrow-shortage-payment-jump"
-        : "";
-  const answers = posts
-    .map((p) => ({
-      ...p,
-      score:
-        preferred && p.url.endsWith(preferred)
-          ? 100
-          : terms(question).reduce(
-              (s, t) =>
-                s +
-                (p.title.toLowerCase().includes(t)
-                  ? 3
-                  : p.description.toLowerCase().includes(t)
-                    ? 1
-                    : 0),
-              0,
-            ),
-    }))
-    .filter((p) => p.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3);
+  const answers = question ? ranked(question).slice(0, 3) : [];
   const ask = (
     <section id="ask" className="wrap block">
       <div className="askbox">
@@ -143,6 +105,7 @@ export default function BlogLibrary({ full = false }: { full?: boolean }) {
             id="question"
             onSubmit={(e) => {
               e.preventDefault();
+              setFullText(true);
               setQuestion(draft);
             }}
           >
@@ -179,6 +142,7 @@ export default function BlogLibrary({ full = false }: { full?: boolean }) {
             onClick={(e) => {
               if (e.target instanceof HTMLButtonElement) {
                 setDraft(e.target.innerText);
+                setFullText(true);
                 setQuestion(e.target.innerText);
               }
             }}
@@ -261,15 +225,11 @@ export default function BlogLibrary({ full = false }: { full?: boolean }) {
         <div className="line">
           <div>
             <div className="eyebrow">The DR. Mortgage USA blog</div>
-            <Title>
+            <h2>
               Florida mortgage <em>insights.</em>
-            </Title>
+            </h2>
           </div>
-          {full ? (
-            <a href="/ask-dr-mortgage">Ask a question ↗</a>
-          ) : (
-            <a href="/blog">Visit the blog ↗</a>
-          )}
+          <a href="/blog">Visit the blog ↗</a>
         </div>
         <div className="line filters">
           <div className="tabs" id="cats">
@@ -286,24 +246,6 @@ export default function BlogLibrary({ full = false }: { full?: boolean }) {
               </button>
             ))}
           </div>
-          {full && (
-            <select
-              className="months"
-              aria-label="Filter by month"
-              value={month}
-              onChange={(e) => {
-                setMonth(e.target.value);
-                setLimit(size);
-              }}
-            >
-              <option value="">All dates</option>
-              {Array.from(new Set(posts.map((p) => format(p.date, true)))).map(
-                (date) => (
-                  <option key={date}>{date}</option>
-                ),
-              )}
-            </select>
-          )}
           <div className="search">
             <svg
               aria-hidden="true"
@@ -327,6 +269,7 @@ export default function BlogLibrary({ full = false }: { full?: boolean }) {
               placeholder={"Search " + posts.length + " guides"}
               value={q}
               onChange={(e) => {
+                setFullText(true);
                 setQ(e.target.value);
                 setLimit(size);
               }}
@@ -375,7 +318,7 @@ export default function BlogLibrary({ full = false }: { full?: boolean }) {
           <button
             id="more"
             hidden={matches.length <= limit}
-            onClick={() => setLimit(limit + (full ? 12 : 6))}
+            onClick={() => setLimit(limit + 6)}
           >
             More articles +
           </button>
@@ -383,12 +326,7 @@ export default function BlogLibrary({ full = false }: { full?: boolean }) {
       </div>
     </section>
   );
-  return full ? (
-    <>
-      <div id="blog-library">{archive}</div>
-      {ask}
-    </>
-  ) : (
+  return (
     <>
       {ask}
       {archive}

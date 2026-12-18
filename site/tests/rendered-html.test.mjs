@@ -167,7 +167,7 @@ test("VA page shares the main site design while keeping its search and lead cont
 
 test("renders the blog, DPA, and HELOC destinations", async () => {
   const cases = [
-    ["/blog", /Florida mortgage <em>insights/, /id="query"/],
+    ["/blog", /Ask <em>Dr. Mortgage/, /id="query"/],
     ["/dpa", /Florida Housing rate sheet/, /Have Dennis review my options/],
     ["/heloc-calculator", /HELOC payment/, /Modeled available line/],
   ];
@@ -190,6 +190,8 @@ test("renders the blog, DPA, and HELOC destinations", async () => {
   const blogHtml = await blogResponse.text();
   assert.equal((blogHtml.match(/class="story"/g) ?? []).length, 12);
   assert.match(blogHtml, /Filter by month/);
+  assert.doesNotMatch(blogHtml, /_vinext\/image/);
+  assert.match(blogHtml, /design\/podcast\.webp/);
   const blogEntityMatch = blogHtml.match(/<script type="application\/ld\+json">(.*?)<\/script>/);
   assert.ok(blogEntityMatch, "blog entity graph should render");
   const blogEntityGraph = JSON.parse(blogEntityMatch[1]);

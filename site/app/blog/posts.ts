@@ -11,6 +11,20 @@ export type BlogPost = {
 // Complete fallback archive. The live endpoint refreshes this list in the browser.
 export const blogPosts: BlogPost[] = [
   {
+    "category": "Buying",
+    "date": "2026-12-17",
+    "description": "Buying an Orlando home with leased solar panels? Ask for the lease, payment schedule, transfer terms, and title filings before your lender reviews the house.",
+    "title": "Buying With Leased Solar Panels in Orlando",
+    "url": "/blog/leased-solar-panels-orlando-home-buyers"
+  },
+  {
+    "category": "Buying",
+    "date": "2026-12-14",
+    "description": "Buying an Orlando condo? Learn what dues cover, how to compare the reserve balance and funding plan, and what to ask about repairs before you make an offer.",
+    "title": "Orlando Condo Dues vs. Reserves",
+    "url": "/blog/orlando-condo-dues-vs-reserves"
+  },
+  {
     "category": "Homeownership",
     "date": "2026-12-11",
     "description": "Learn how Florida homeowners can calculate refinance break-even, compare closing costs and monthly savings, and check the balance they would owe at a sale.",
@@ -532,14 +546,14 @@ export const blogPosts: BlogPost[] = [
     "category": "Buying",
     "date": "2026-03-21",
     "description": "Complete breakdown of closing costs in Florida for 2026. Learn what buyers and sellers pay, typical amounts in Orlando, and how to reduce your out-of-pocket costs.",
-    "title": "Closing Costs in Florida Explained: What You",
+    "title": "Closing Costs in Florida Explained: What You'll Actually Pay in 2026",
     "url": "/blog/closing-costs-florida-explained-2026"
   },
   {
     "category": "Buying",
     "date": "2026-03-18",
     "description": "Preapproval vs prequalification in Florida: learn the real difference, which one sellers and realtors require, and how to get a strong preapproval in Orlando.",
-    "title": "Mortgage Preapproval vs Prequalification in Florida: What",
+    "title": "Mortgage Preapproval vs Prequalification in Florida: What's the Difference?",
     "url": "/blog/mortgage-preapproval-vs-prequalification-florida"
   },
   {
@@ -552,7 +566,7 @@ export const blogPosts: BlogPost[] = [
   {
     "category": "Buying",
     "date": "2026-03-15",
-    "description": "Complete guide to Florida mortgage closings in 2026. Learn what documents you",
+    "description": "Complete guide to Florida mortgage closings in 2026. Learn what documents you'll sign, who attends, timeline, costs, and what to expect at your Orlando closing.",
     "title": "What Happens at a Mortgage Closing in Florida: Step-by-Step Guide 2026",
     "url": "/blog/what-happens-mortgage-closing-florida"
   },
@@ -643,7 +657,7 @@ export const blogPosts: BlogPost[] = [
   {
     "category": "Buying",
     "date": "2026-02-21",
-    "description": "You don",
+    "description": "You don't need 20% down to buy a home in Orlando. Here are the real programs available in 2026, who qualifies, and how to use them the right way.",
     "title": "How to Buy a Home in Orlando With No Down Payment in 2026",
     "url": "/blog/buy-home-orlando-no-down-payment-2026"
   },

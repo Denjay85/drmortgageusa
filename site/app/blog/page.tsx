@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell } from "../site-components";
-import BlogLibrary from "./BlogLibrary";
+import GuideSearch from "./GuideSearch";
 import { blogCollectionSchema } from "../entity-schema";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default function BlogPage() {
           __html: JSON.stringify(blogCollectionSchema),
         }}
       />
-      <BlogLibrary full />
+      <GuideSearch />
     </PageShell>
   );
 }

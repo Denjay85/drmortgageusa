@@ -6,8 +6,8 @@
       "_rolldown-runtime-S-ySWqyJ.js"
     ]
   },
-  "_image-CUz6x8Tx.js": {
-    "file": "assets/image-CUz6x8Tx.js",
+  "_image-tx_dz-UG.js": {
+    "file": "assets/image-tx_dz-UG.js",
     "name": "image",
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
@@ -18,12 +18,28 @@
     "file": "assets/lead-client-CBqtXkZ0.js",
     "name": "lead-client"
   },
+  "_link-DR6uOzJF.js": {
+    "file": "assets/link-DR6uOzJF.js",
+    "name": "link",
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "virtual:vinext-app-browser-entry",
+      "_framework-CXnKph_e.js"
+    ],
+    "dynamicImports": [
+      "node_modules/vinext/dist/shims/router.js"
+    ]
+  },
   "_rolldown-runtime-S-ySWqyJ.js": {
     "file": "assets/rolldown-runtime-S-ySWqyJ.js",
     "name": "rolldown-runtime"
   },
-  "_useHydrated-DEkktZTc.js": {
-    "file": "assets/useHydrated-DEkktZTc.js",
+  "_search-Bbvqai75.js": {
+    "file": "assets/search-Bbvqai75.js",
+    "name": "search"
+  },
+  "_useHydrated-FG_4J00C.js": {
+    "file": "assets/useHydrated-FG_4J00C.js",
     "name": "useHydrated",
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
@@ -42,51 +58,69 @@
     ]
   },
   "app/ask-dr-mortgage/AskExperience.tsx": {
-    "file": "assets/AskExperience-DDBeGuRc.js",
+    "file": "assets/AskExperience-CR1OWa-e.js",
     "name": "AskExperience",
     "src": "app/ask-dr-mortgage/AskExperience.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
+      "app/blog/GuideSearch.tsx",
       "_framework-CXnKph_e.js"
     ]
   },
   "app/blog/BlogLibrary.tsx": {
-    "file": "assets/BlogLibrary-DIFGcYhA.js",
+    "file": "assets/BlogLibrary-C3mdbdlG.js",
     "name": "BlogLibrary",
     "src": "app/blog/BlogLibrary.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
+      "_search-Bbvqai75.js",
       "_framework-CXnKph_e.js"
     ]
   },
+  "app/blog/GuideSearch.tsx": {
+    "file": "assets/GuideSearch-D_I-xaIG.js",
+    "name": "GuideSearch",
+    "src": "app/blog/GuideSearch.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "_search-Bbvqai75.js",
+      "_image-tx_dz-UG.js",
+      "_framework-CXnKph_e.js",
+      "_link-DR6uOzJF.js"
+    ],
+    "css": [
+      "assets/GuideSearch-Dvw693Ys.css"
+    ]
+  },
   "app/contact/ContactForm.tsx": {
-    "file": "assets/ContactForm-DrOoluC6.js",
+    "file": "assets/ContactForm-C4gohN5n.js",
     "name": "ContactForm",
     "src": "app/contact/ContactForm.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
       "_lead-client-CBqtXkZ0.js",
-      "_useHydrated-DEkktZTc.js",
+      "_useHydrated-FG_4J00C.js",
       "_framework-CXnKph_e.js"
     ]
   },
   "app/down-payment-assistance/DpaCheck.tsx": {
-    "file": "assets/DpaCheck-DXm8uPya.js",
+    "file": "assets/DpaCheck-CNIy8N5V.js",
     "name": "DpaCheck",
     "src": "app/down-payment-assistance/DpaCheck.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
       "_lead-client-CBqtXkZ0.js",
-      "_useHydrated-DEkktZTc.js",
+      "_useHydrated-FG_4J00C.js",
       "_framework-CXnKph_e.js"
     ]
   },
   "app/down-payment-assistance/DpaRateTracker.tsx": {
-    "file": "assets/DpaRateTracker-Nx1i241Y.js",
+    "file": "assets/DpaRateTracker-TadYzUQB.js",
     "name": "DpaRateTracker",
     "src": "app/down-payment-assistance/DpaRateTracker.tsx",
     "isDynamicEntry": true,
@@ -96,32 +130,32 @@
     ]
   },
   "app/faq/FaqLibrary.tsx": {
-    "file": "assets/FaqLibrary-OEzgwU0c.js",
+    "file": "assets/FaqLibrary-HuuY4eve.js",
     "name": "FaqLibrary",
     "src": "app/faq/FaqLibrary.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
       "_framework-CXnKph_e.js",
-      "node_modules/vinext/dist/shims/link.js"
+      "_link-DR6uOzJF.js"
     ]
   },
   "app/get-started/PathFinder.tsx": {
-    "file": "assets/PathFinder-DPvZUsTX.js",
+    "file": "assets/PathFinder-BzNvn0pI.js",
     "name": "PathFinder",
     "src": "app/get-started/PathFinder.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
       "_lead-client-CBqtXkZ0.js",
-      "_useHydrated-DEkktZTc.js",
-      "_image-CUz6x8Tx.js",
+      "_useHydrated-FG_4J00C.js",
+      "_image-tx_dz-UG.js",
       "_framework-CXnKph_e.js",
-      "node_modules/vinext/dist/shims/link.js"
+      "_link-DR6uOzJF.js"
     ]
   },
   "app/tools/HelocCalculator.tsx": {
-    "file": "assets/HelocCalculator-DWnADDBD.js",
+    "file": "assets/HelocCalculator-BMzxjUfh.js",
     "name": "HelocCalculator",
     "src": "app/tools/HelocCalculator.tsx",
     "isDynamicEntry": true,
@@ -131,7 +165,7 @@
     ]
   },
   "app/tools/MortgageStudio.tsx": {
-    "file": "assets/MortgageStudio-5tcrjQsC.js",
+    "file": "assets/MortgageStudio-iP8nbKrT.js",
     "name": "MortgageStudio",
     "src": "app/tools/MortgageStudio.tsx",
     "isDynamicEntry": true,
@@ -139,12 +173,12 @@
       "_rolldown-runtime-S-ySWqyJ.js",
       "app/tools/HelocCalculator.tsx",
       "_lead-client-CBqtXkZ0.js",
-      "_useHydrated-DEkktZTc.js",
+      "_useHydrated-FG_4J00C.js",
       "_framework-CXnKph_e.js"
     ]
   },
   "app/va-loans-orlando/VaReviewForm.tsx": {
-    "file": "assets/VaReviewForm-CgvPZwP1.js",
+    "file": "assets/VaReviewForm-dEt6YAAi.js",
     "name": "VaReviewForm",
     "src": "app/va-loans-orlando/VaReviewForm.tsx",
     "isDynamicEntry": true,
@@ -155,7 +189,7 @@
     ]
   },
   "node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "assets/layout-segment-context-xa_qe4XY.js",
+    "file": "assets/layout-segment-context-D-slnq_P.js",
     "name": "layout-segment-context",
     "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -165,22 +199,8 @@
       "_framework-CXnKph_e.js"
     ]
   },
-  "node_modules/vinext/dist/shims/link.js": {
-    "file": "assets/link-uGGkpxW_.js",
-    "name": "link",
-    "src": "node_modules/vinext/dist/shims/link.js",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-S-ySWqyJ.js",
-      "virtual:vinext-app-browser-entry",
-      "_framework-CXnKph_e.js"
-    ],
-    "dynamicImports": [
-      "node_modules/vinext/dist/shims/router.js"
-    ]
-  },
   "node_modules/vinext/dist/shims/router.js": {
-    "file": "assets/router-Bc2dhbVz.js",
+    "file": "assets/router-ZvPhO5mx.js",
     "name": "router",
     "src": "node_modules/vinext/dist/shims/router.js",
     "isDynamicEntry": true,
@@ -188,14 +208,14 @@
       "_rolldown-runtime-S-ySWqyJ.js",
       "virtual:vinext-app-browser-entry",
       "_framework-CXnKph_e.js",
-      "node_modules/vinext/dist/shims/link.js"
+      "_link-DR6uOzJF.js"
     ],
     "dynamicImports": [
       "_framework-CXnKph_e.js"
     ]
   },
   "node_modules/vinext/dist/shims/script.js": {
-    "file": "assets/script-B4jbHtGW.js",
+    "file": "assets/script-DQXLC5XT.js",
     "name": "script",
     "src": "node_modules/vinext/dist/shims/script.js",
     "isDynamicEntry": true,
@@ -205,7 +225,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "assets/index-CVrAny-A.js",
+    "file": "assets/index-C3yYldyp.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
@@ -214,6 +234,7 @@
       "_framework-CXnKph_e.js"
     ],
     "dynamicImports": [
+      "app/blog/GuideSearch.tsx",
       "app/blog/BlogLibrary.tsx",
       "node_modules/vinext/dist/shims/layout-segment-context.js",
       "app/down-payment-assistance/DpaCheck.tsx",
@@ -227,9 +248,9 @@
       "app/ask-dr-mortgage/AskExperience.tsx",
       "app/HomeInteractions.jsx",
       "app/contact/ContactForm.tsx",
-      "_image-CUz6x8Tx.js",
+      "_image-tx_dz-UG.js",
       "app/down-payment-assistance/DpaRateTracker.tsx",
-      "node_modules/vinext/dist/shims/link.js"
+      "_link-DR6uOzJF.js"
     ]
   }
 }

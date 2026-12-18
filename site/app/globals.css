@@ -3385,3 +3385,11 @@ dd {
   max-width: 100%;
   overflow-x: auto;
 }
+
+/* Highlight a direct link from the guide search without changing the article. */
+.site-article :target {
+  scroll-margin-top: 6rem;
+  background: #ffc46025;
+  outline: 6px solid #ffc46025;
+  box-shadow: -10px 0 var(--gold);
+}

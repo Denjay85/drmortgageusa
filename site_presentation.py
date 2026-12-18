@@ -7,7 +7,9 @@ copy of its navigation. No React hydration is attached to server-rendered pages.
 """
 from dataclasses import dataclass
 from functools import lru_cache
-from html import escape
+import re
+from hashlib import sha256
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -162,7 +164,8 @@ def presentation_markup(fragment):
     return fragment
 
 
-def article_content(source):
+@lru_cache(maxsize=160)
+def indexed_article(source):
     doc = Document(source)
     article = doc.find('article')
     if article:
@@ -184,7 +187,51 @@ def article_content(source):
             content += '<div class="article-disclosure">' + doc.inner(footer) + '</div>'
         content += '</div>'
     content = content.replace('<table', '<div class="table-scroll"><table').replace('</table>', '</table></div>')
-    return '<article class="site-article">'  + presentation_markup(content) + '</article>'
+    return passage_links('<article class="site-article">' + presentation_markup(content) + '</article>')
+
+
+def passage_links(markup):
+    """Build the search feed and fragment targets from the same public HTML."""
+    doc = Document(markup)
+    passages, insertions = [], []
+    used = {node.attrs['id'] for node in doc.elements if 'id' in node.attrs}
+    heading = ''
+    skip_until = 0
+    for node in doc.elements:
+        if node.start < skip_until or not node.end:
+            continue
+        if (node.tag in ('script', 'style', 'nav', 'form', 'aside', 'footer') or
+                any(node.has_class(c) for c in ('article-cta', 'article-disclosure', 'text-gray-500'))):
+            skip_until = node.end
+            continue
+        if node.tag not in ('p', 'li', 'tr', 'h2', 'h3', 'h4', 'blockquote', 'dt', 'dd'):
+            continue
+        raw = re.sub(r'</t[dh]>|<br\s*/?>', ' ', doc.inner(node), flags=re.I)
+        text = ' '.join(unescape(re.sub(r'<[^>]+>', '', raw)).split())
+        if not text:
+            continue
+        if node.tag.startswith('h'):
+            heading = text
+            continue
+        if 'NMLS' in text or len(text) < 4:
+            continue
+        skip_until = node.end
+        anchor = node.attrs.get('id')
+        if not anchor:
+            # Inserting an earlier paragraph does not break a saved link.
+            anchor = 'read-' + sha256(text.encode()).hexdigest()[:12]
+            while anchor in used:
+                anchor += '-2'
+            used.add(anchor)
+            insertions.append((node.inside - 1, ' id="' + anchor + '"'))
+        passages.append(dict(id=anchor, heading=heading, text=text))
+    for offset, tag in reversed(insertions):
+        markup = markup[:offset] + tag + markup[offset:]
+    return markup, passages
+
+
+def article_content(source):
+    return indexed_article(source)[0]
 
 
 def privacy_content(source):
