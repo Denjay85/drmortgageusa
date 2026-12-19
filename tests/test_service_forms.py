@@ -110,6 +110,54 @@ class ServiceFormTests(unittest.TestCase):
                 self.assertEqual(response.status_code, 200)
                 self.assertIn('data-lead-handler="standalone"', response.get_data(as_text=True))
 
+    def test_va_offer_review_matches_fallback_and_preserves_optional_intent(self):
+        page = next(p for p in PAGES if p['slug'] == 'va-loans-orlando')
+        with self.client.get('/va-loans-orlando') as response:
+            rendered = response.get_data(as_text=True)
+        for html in (render_page(page), rendered):
+            self.assertIn('single-family home in Greater Orlando', html)
+            self.assertIn('/blog/va-appraisal-repairs-florida-2026', html)
+            self.assertNotIn('va-approved-condos', html)
+            fields = [a for tag, a in Elements(html).tags
+                      if tag == 'input' and a.get('name') == 'propertyType']
+            self.assertEqual(len(fields), 1)
+            self.assertEqual(fields[0]['type'], 'checkbox')
+            self.assertEqual(fields[0]['value'], 'single-family')
+            for flag in ('required', 'checked'):
+                self.assertNotIn(flag, fields[0])
+
+    def test_va_showing_link_reaches_four_questions_and_returns_to_review(self):
+        page = next(p for p in PAGES if p['slug'] == 'va-loans-orlando')
+        with self.client.get('/va-loans-orlando') as response:
+            rendered = response.get_data(as_text=True)
+        for version, html in [('fallback', render_page(page)), ('export', rendered)]:
+            with self.subTest(version=version):
+                target = 'id="va-showing-checklist"'
+                self.assertEqual(html.count(target), 1)
+                self.assertEqual(html.count('id="request-review"'), 1)
+                card = html.split(target, 1)[1].split('</article>', 1)[0]
+                self.assertIn('tabindex="-1"', card.split('>', 1)[0].lower())
+                self.assertIn('Four questions to ask at the showing', card)
+                self.assertEqual(card.count('<li>'), 4)
+                self.assertIn('href="#request-review"', card.split('</ul>', 1)[1])
+
+    def test_va_service_area_is_visible_in_both_versions_and_manifest(self):
+        page = next(p for p in PAGES if p['slug'] == 'va-loans-orlando')
+        with self.client.get('/va-loans-orlando') as response:
+            rendered = response.get_data(as_text=True)
+        with self.client.get('/llms.txt') as response:
+            manifest = response.get_data(as_text=True)
+        for html in (render_page(page), rendered):
+            area = html.split('id="greater-orlando-va-service-area"', 1)[1].split('</section>', 1)[0]
+            for name in ('Greater Orlando', 'Orlando', 'Lake Mary', 'Sanford', 'Winter Park',
+                         'Oviedo', 'Altamonte Springs', 'Kissimmee', 'Lake Nona'):
+                self.assertIn(name, area)
+                self.assertIn(name, manifest)
+            for link in ('https://taxestimator.ocpafl.org/Search.aspx',
+                         'https://search.property-appraiser.org/TaxEstimator',
+                         'https://taxestimator.scpafl.org/'):
+                self.assertIn(f'href="{link}"', area)
+
     def test_related_guides_and_search_entry_review_links_resolve(self):
         for links in RELATED_GUIDES.values():
             for _, href in links:
@@ -119,6 +167,8 @@ class ServiceFormTests(unittest.TestCase):
             'florida-condo-questionnaire-mortgage-buyers': 'orlando-mortgage-broker',
             'va-approved-condos-florida-check-project': 'va-loans-orlando',
             'va-termite-inspection-requirements-florida-2026': 'va-loans-orlando',
+            'va-appraisal-repairs-florida-2026': 'va-loans-orlando',
+            'va-loan-seller-concessions-florida': 'va-loans-orlando',
             'how-seller-concessions-work-florida': 'first-time-homebuyer-orlando',
         }
         for article, service in targets.items():

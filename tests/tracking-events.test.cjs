@@ -19,9 +19,9 @@ const personalScript = renderScript({ GA_MEASUREMENT_ID: 'G-WP0F27FV60', GOOGLE_
 function harness({ result = { success: true, lead_id: 42, event_id: 'server-id' }, ok = true,
   brokenCookies = false, trackingThrows = false, fetchImpl, trackingScript = script,
   pageUrl = 'https://drmortgageusa.com/contact?utm_source=google&email=private%40example.test',
-  referrer = '' } = {}) {
+  referrer = '', navigator = {} } = {}) {
   const google = [], meta = [], requests = [];
-  let submitHandler, clickHandler, resets = 0;
+  let submitHandler, clickHandler, inputHandler, resets = 0;
   const message = { textContent: '', classList: { add() {}, remove() {} } };
   const button = { disabled: false, textContent: 'Send' };
   const form = { dataset: {}, reportValidity: () => true,
@@ -31,11 +31,14 @@ function harness({ result = { success: true, lead_id: 42, event_id: 'server-id' 
   const context = { URL, URLSearchParams, FormData: function () { return new Map([
     ['firstName', 'Local'], ['email', 'local@example.test'], ['source', 'legacy-form'], ['emailConsent', 'on']
   ]); }, document: { title: 'Local test', referrer, readyState: 'complete', body: { dataset: {} },
-    addEventListener: (type, callback) => { if (type === 'click') clickHandler = callback; },
+    addEventListener: (type, callback) => {
+      if (type === 'click') clickHandler = callback;
+      if (type === 'input') inputHandler = callback;
+    },
     querySelectorAll: selector => selector === 'form[data-lead-form]' ? [form] : [],
     createElement() { throw Error('No network allowed in tests'); } },
   window: { location: new URL(pageUrl),
-    navigator: {}, sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+    navigator, sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
     gtag: (...args) => { if (trackingThrows) throw Error('blocked'); google.push(args); },
     fbq: (...args) => { if (trackingThrows) throw Error('blocked'); meta.push(args); },
     DR_TRACKING_OPTIONS: { disableMetaInit: true, disableIntentViewTracking: true } },
@@ -49,7 +52,7 @@ function harness({ result = { success: true, lead_id: 42, event_id: 'server-id' 
   return { google, meta, requests, context, button, message, form,
     get resets() { return resets; }, tracking: context.window.DrMortgageTracking,
     submit: async () => { submitHandler({ preventDefault() {} }); await new Promise(setImmediate); },
-    click: event => clickHandler(event) };
+    input: event => inputHandler(event), click: event => clickHandler(event) };
 }
 
 test('application clicks are engagement, not a saved lead or completed registration', () => {
@@ -197,6 +200,41 @@ test('personal stream excludes borrower/query data and keeps paid click attribut
   assert.ok(h.google.filter(args => args[0] === 'config').every(args => args[1] === 'G-WP0F27FV60'));
   assert.ok(!h.google.some(args => args[1] === 'conversion'));
   assert.ok(!/AW-|private|5551234567/.test(JSON.stringify(h.google)));
+});
+
+test('AI campaign tags are exact, never inferred from ordinary search or passed through blindly', () => {
+  for (const host of ['chatgpt.com', 'claude.ai', 'grok.com', 'gemini.google.com']) {
+    for (const tag of [host.toUpperCase(), host + '.example', 'not-' + host]) {
+      const h = harness({ trackingScript: personalScript,
+        pageUrl: 'https://drmortgageusa.com/va-loans-orlando?utm_source=' + tag + '&utm_content=private' });
+      const config = h.google.find(args => args[0] === 'config')[2];
+      assert.equal(config.campaign_source, tag === host.toUpperCase() ? host : '');
+      assert.equal(config.page_location, 'https://drmortgageusa.com/va-loans-orlando');
+      assert.equal(config.campaign_content, '');
+    }
+  }
+  const search = harness({ pageUrl: 'https://drmortgageusa.com/', referrer: 'https://www.google.com/search?q=private' });
+  assert.equal(search.google.find(args => args[0] === 'config')[2].campaign_source, '');
+});
+
+test('guide clicks and first edits measure engagement, not field values or saved leads', () => {
+  for (const navigator of [{}, { globalPrivacyControl: true }, { doNotTrack: '1' }]) {
+    const expected = Object.keys(navigator).length ? 0 : 1;
+    const h = harness({ navigator, pageUrl: 'https://drmortgageusa.com/blog/guide?utm_source=claude.ai' });
+    const link = { matches: s => s === 'article a[href="/va-loans-orlando#request-review"]' };
+    h.click({ target: { closest: () => link } });
+    assert.equal(h.google.filter(a => a[1] === 'va_guide_click').length, expected);
+    assert.equal(h.google.find(a => a[0] === 'config')[2].campaign_source, expected ? 'claude.ai' : '');
+    const form = { matches: s => s === '#request-review form' };
+    const edit = { target: { form, value: 'private@example.test' } };
+    h.input(edit);
+    assert.equal(h.google.filter(a => a[1] === 'va_review_start').length, 0);
+    h.context.window.location = new URL('https://drmortgageusa.com/va-loans-orlando');
+    h.input(edit);
+    h.input(edit);
+    assert.equal(h.google.filter(a => a[1] === 'va_review_start').length, expected);
+    assert.ok(!/private@example|generate_lead/.test(JSON.stringify(h.google)));
+  }
 });
 
 test('malformed attribution and referrers are omitted from Analytics', () => {

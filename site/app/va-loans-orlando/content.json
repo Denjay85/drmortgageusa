@@ -2,12 +2,13 @@
   "page": {
     "slug": "va-loans-orlando",
     "title": "VA Loans Orlando | Navy Veteran Dennis Ross",
-    "description": "Greater Orlando VA loan guidance from Navy veteran Dennis Ross, NMLS 2018381. Review eligibility, COE, zero-down options, and local payment planning.",
+    "description": "Buying a single-family home in Greater Orlando with a VA loan? Dennis Ross, NMLS 2018381, can help you compare payments, repairs and seller credits before you offer.",
     "eyebrow": "Orlando VA Loan Help",
     "hero_title": "VA Loans in Orlando Without the Confusion",
-    "hero_lead": "Dennis Ross is a Navy veteran and Florida mortgage broker who helps Orlando-area veterans use the benefit they already earned with clear numbers and straight answers.",
-    "form_heading": "Get your Orlando VA game plan",
-    "form_text": "Tell me where you are in the process and I will map out your next best move.",
+    "hero_lead": "Buying a single-family home in Greater Orlando with a VA loan? I’m Dennis Ross. Before you make an offer, let’s look at the monthly payment, the cash you’ll need and any repairs that could affect closing.",
+    "form_heading": "Talk to Dennis before you make an offer",
+    "form_text": "Still looking? We can start with your budget. Found a house? We can walk through the offer together.",
+    "purchase_label": "I’m buying a single-family home in Greater Orlando with a VA loan. (Optional)",
     "segment": "veteran",
     "source": "service-page-va-loans-orlando",
     "primary_cta": [
@@ -48,13 +49,15 @@
         ]
       },
       {
-        "title": "What Orlando buyers need to think about",
-        "body": "The Orlando market is not just about rate. Property taxes, insurance, HOA fees, condo eligibility, and seller expectations all affect what feels affordable and what gets approved.",
+        "title": "Four questions to ask at the showing",
+        "anchor": "va-showing-checklist",
+        "review_link": "Talk through this house with Dennis",
+        "body": "Say you’ve found a house you like, but the roof is older and the seller is offering a credit. Before you decide what to offer, ask:",
         "items": [
-          "Condos may need warrantability review before a VA loan works cleanly",
-          "HOA dues and insurance can change the real payment fast",
-          "Seller negotiations still matter even with a great VA benefit",
-          "A strong pre-approval letter helps veterans compete with conventional offers"
+          "When was the roof last repaired? Ask your agent for records and an inspector about its condition.",
+          "What would insurance cost on this house? Ask an insurer for a quote and any coverage conditions.",
+          "Are there signs of termite damage? Ask for any inspection reports, treatment records and repair invoices.",
+          "What will the seller fix before closing, and what credit are they offering separately? Let’s compare the timing and cash needed for each option."
         ]
       }
     ],
@@ -74,12 +77,21 @@
     ],
     "trust_heading": "Why veterans trust Dennis",
     "cta_text": "Bring your service history, homebuying timeline, and target payment. Dennis can help identify the documents and VA-loan questions to resolve before you make an offer.",
-    "local_service_areas": [
-      "Orlando and nearby Orange County communities",
-      "Lake Mary and Sanford",
-      "Winter Park and Altamonte Springs",
-      "Oviedo and eastern Seminole County",
-      "Greater Orlando and Central Florida, with mortgage licensing across Florida"
+    "area_intro": "I’m based in Lake Mary and help single-family homebuyers throughout Greater Orlando. If you’re choosing between a house in Kissimmee and one in Orlando’s Lake Nona community, the same price can mean two different monthly payments.",
+    "area_comparison": "Start with a property tax estimate for each address. Use the county where the home is located, then compare insurance quotes and any HOA dues. Bring both listings and I’ll walk through the numbers with you.",
+    "county_estimators": [
+      [
+        "Orange County: Orlando, Lake Nona and Winter Park",
+        "https://taxestimator.ocpafl.org/Search.aspx"
+      ],
+      [
+        "Osceola County: Kissimmee",
+        "https://search.property-appraiser.org/TaxEstimator"
+      ],
+      [
+        "Seminole County: Lake Mary, Sanford, Altamonte Springs and Oviedo",
+        "https://taxestimator.scpafl.org/"
+      ]
     ],
     "official_resources": [
       [
@@ -101,8 +113,20 @@
     ],
     "schema_area_served": [
       {
+        "@type": "Place",
+        "name": "Greater Orlando"
+      },
+      {
         "@type": "City",
         "name": "Orlando"
+      },
+      {
+        "@type": "Place",
+        "name": "Lake Nona"
+      },
+      {
+        "@type": "City",
+        "name": "Kissimmee"
       },
       {
         "@type": "City",
@@ -159,12 +183,12 @@
         "Yes, if you are eligible and qualify with the lender. Many Orlando buyers use VA financing with zero down, but the payment still has to work with taxes, insurance, and HOA costs."
       ],
       [
-        "How do I start a VA pre-approval review?",
-        "Start by sharing your timeline, income picture, and property goal. The review depends on document readiness, income complexity, credit, and the property."
+        "Does a VA appraisal replace a home inspection?",
+        "No. The appraiser estimates the home’s value and checks VA minimum property requirements. A separate home inspection can help you spot defects. If the roof or another repair concerns you, ask your agent about inspection deadlines before you sign."
       ],
       [
-        "Do VA loans work for condos in Orlando?",
-        "Sometimes. The condo has to meet approval requirements, and some buildings create financing issues. It is smart to check this before you get deep into a deal."
+        "How do I start a VA pre-approval review for my first home?",
+        "Start with your timeline, a comfortable monthly payment and the cash you want to keep in reserve. If you’re comparing houses in Winter Park and Sanford, bring the listings so we can compare taxes, insurance and any HOA dues for each home."
       ],
       [
         "Can I use a VA loan more than once?",
@@ -179,12 +203,24 @@
         "@type": "Service",
         "@id": "https://drmortgageusa.com/va-loans-orlando#service",
         "name": "VA Home Loan Guidance in Greater Orlando",
-        "description": "Greater Orlando VA loan guidance from Navy veteran Dennis Ross, NMLS 2018381. Review eligibility, COE, zero-down options, and local payment planning.",
+        "description": "Buying a single-family home in Greater Orlando with a VA loan? Dennis Ross, NMLS 2018381, can help you compare payments, repairs and seller credits before you offer.",
         "url": "https://drmortgageusa.com/va-loans-orlando",
         "areaServed": [
           {
+            "@type": "Place",
+            "name": "Greater Orlando"
+          },
+          {
             "@type": "City",
             "name": "Orlando"
+          },
+          {
+            "@type": "Place",
+            "name": "Lake Nona"
+          },
+          {
+            "@type": "City",
+            "name": "Kissimmee"
           },
           {
             "@type": "City",
@@ -349,18 +385,18 @@
       },
       {
         "@type": "Question",
-        "name": "How do I start a VA pre-approval review?",
+        "name": "Does a VA appraisal replace a home inspection?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Start by sharing your timeline, income picture, and property goal. The review depends on document readiness, income complexity, credit, and the property."
+          "text": "No. The appraiser estimates the home’s value and checks VA minimum property requirements. A separate home inspection can help you spot defects. If the roof or another repair concerns you, ask your agent about inspection deadlines before you sign."
         }
       },
       {
         "@type": "Question",
-        "name": "Do VA loans work for condos in Orlando?",
+        "name": "How do I start a VA pre-approval review for my first home?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sometimes. The condo has to meet approval requirements, and some buildings create financing issues. It is smart to check this before you get deep into a deal."
+          "text": "Start with your timeline, a comfortable monthly payment and the cash you want to keep in reserve. If you’re comparing houses in Winter Park and Sanford, bring the listings so we can compare taxes, insurance and any HOA dues for each home."
         }
       },
       {
