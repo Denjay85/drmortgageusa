@@ -608,14 +608,15 @@ class RedesignIntegrationTests(unittest.TestCase):
             self.assertNotIn('retargeting traffic', html.lower(), route)
             self.assertNotIn('why this page exists', html.lower(), route)
 
+            if route in ('/va-loans-orlando', '/first-time-homebuyer-orlando'):
+                served = {area['name']: area['@type'] for area in service['areaServed']}
+                for city in ('Orlando', 'Lake Mary', 'Winter Park', 'Sanford',
+                             'Altamonte Springs', 'Oviedo', 'Kissimmee'):
+                    self.assertEqual(served.get(city), 'City', route)
+                self.assertEqual(served.get('Lake Nona'), 'Place', route)
+                self.assertEqual(served.get('Greater Orlando'), 'Place', route)
+
             if route == '/va-loans-orlando':
-                served_names = {
-                    area['name'] for area in service['areaServed']
-                }
-                self.assertTrue(
-                    {'Orlando', 'Lake Mary', 'Winter Park', 'Sanford',
-                     'Altamonte Springs', 'Oviedo'}.issubset(served_names)
-                )
                 self.assertIn('VA loan guidance across Greater Orlando', html)
                 self.assertIn(
                     'https://www.va.gov/housing-assistance/home-loans/eligibility/',

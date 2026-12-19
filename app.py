@@ -654,6 +654,11 @@ def site_tracking():
     return true;
   }}
 
+  function attributionOptOut() {{
+    var nav = window.navigator || {{}};
+    return nav.globalPrivacyControl === true || nav.doNotTrack === '1';
+  }}
+
   // Keep paid-click attribution, but never forward arbitrary query strings,
   // fragments, referrer paths, or form fields to Analytics. CRM attribution
   // remains in lead-context.js and is deliberately unchanged.
@@ -669,13 +674,18 @@ def site_tracking():
       var ref = new URL(document.referrer);
       if (ref.protocol === 'https:' || ref.protocol === 'http:') referrer = ref.origin + '/';
     }} catch (error) {{}}
-    var source = query.get('utm_source') || '';
+    // Explicit tags only. A Google referrer does not identify the Gemini app.
+    var source = (query.get('utm_source') || '').toLowerCase();
+    var approvedSources = ['google', 'bing', 'facebook', 'instagram', 'youtube', 'newsletter', 'direct'];
+    if (!attributionOptOut()) {{
+      approvedSources.push('chatgpt.com', 'claude.ai', 'grok.com', 'gemini.google.com');
+    }}
     var medium = query.get('utm_medium') || '';
     return {{
       page_location: page.href,
       page_referrer: referrer,
       page_path: window.location.pathname,
-      campaign_source: /^(google|bing|facebook|instagram|youtube|newsletter|direct)$/.test(source) ? source : '',
+      campaign_source: approvedSources.includes(source) ? source : '',
       campaign_medium: /^(cpc|ppc|paid_search|paid_social|email|referral|organic|social|display)$/.test(medium) ? medium : '',
       campaign_name: '', campaign_id: '', campaign_term: '', campaign_content: ''
     }};
@@ -873,10 +883,24 @@ def site_tracking():
 
   function bindClickTracking() {{
     if (options.disableAutoClickTracking) return;
+    // Only measure engagement, never the buyer's field values or their choices.
+    var startedForms = new WeakSet();
+    document.addEventListener('input', function(event) {{
+      if (!gaMeasurementId || attributionOptOut()) return;
+      var form = event.target && event.target.form;
+      if (!form || !form.matches('#request-review form') ||
+          window.location.pathname !== '/va-loans-orlando' || startedForms.has(form)) return;
+      startedForms.add(form);
+      trackGoogleEvent('va_review_start', {{ send_to: gaMeasurementId }});
+    }});
     // Delegation also covers links rendered after client-side navigation.
     document.addEventListener('click', function(event) {{
       var el = event.target && event.target.closest ? event.target.closest('a') : null;
       if (!el) return;
+      if (gaMeasurementId && !attributionOptOut() && window.location.pathname.startsWith('/blog/') &&
+          el.matches('article a[href="/va-loans-orlando#request-review"]')) {{
+        trackGoogleEvent('va_guide_click', {{ send_to: gaMeasurementId }});
+      }}
       if (el.matches('a[href*="my1003app.com"], a[data-track="apply"]')) {{
         trackApplyClick({{
           href: el.href,

@@ -275,7 +275,8 @@ img {
   gap: 14px;
 }
 
-#request-review {
+#request-review,
+#va-showing-checklist {
   scroll-margin-top: 110px;
 }
 
@@ -527,7 +528,8 @@ img {
 }
 
 @media (max-width: 980px) {
-  #request-review {
+  #request-review,
+  #va-showing-checklist {
     scroll-margin-top: 200px;
   }
   .hero-grid,

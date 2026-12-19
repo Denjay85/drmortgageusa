@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 const guides = [
   ["VA loan credit score requirements in Florida", "/blog/va-loan-credit-score-requirements-florida-2026"],
   ["VA termite inspection requirements in Florida", "/blog/va-termite-inspection-requirements-florida-2026"],
-  ["How to check a Florida condo for VA financing", "/blog/va-approved-condos-florida-check-project"],
+  ["VA appraisal repairs and closing timelines in Florida", "/blog/va-appraisal-repairs-florida-2026"],
   ["VA occupancy requirements and common exceptions", "/blog/va-loan-occupancy-requirements-florida-2026"],
   ["VA seller concessions for Florida homebuyers", "/blog/va-loan-seller-concessions-florida"],
   ["VA minimum property requirements in Florida", "/blog/va-minimum-property-requirements-florida-2026"],
@@ -51,7 +51,7 @@ export default function VaLoansPage() {
 
       <section className="section section-cream">
         <div className="shell contact-grid">
-          <VaReviewForm heading={page.form_heading} description={page.form_text} />
+          <VaReviewForm heading={page.form_heading} description={page.form_text} purchaseLabel={page.purchase_label} />
           <aside className="contact-aside">
             <Eyebrow>Veteran to veteran</Eyebrow>
             <h2>{page.trust_heading}</h2>
@@ -63,9 +63,14 @@ export default function VaLoansPage() {
 
       <section className="content-section">
         <div className="shell">
-          {page.sections.map((section) => <article className="option-row" key={section.title}>
+          {page.sections.map((section) => <article className="option-row" key={section.title}
+            id={section.anchor} tabIndex={section.anchor ? -1 : undefined}>
             <div><Eyebrow>Build your VA plan</Eyebrow><h2>{section.title}</h2></div>
-            <div className="option-row-copy"><p>{section.body}</p><ul className="check-list">{section.items.map((item) => <li key={item}>{item}</li>)}</ul></div>
+            <div className="option-row-copy">
+              <p>{section.body}</p>
+              <ul className="check-list">{section.items.map((item) => <li key={item}>{item}</li>)}</ul>
+              {section.review_link && <a className="text-link" href="#request-review">{section.review_link}</a>}
+            </div>
           </article>)}
         </div>
       </section>
@@ -84,8 +89,10 @@ export default function VaLoansPage() {
           <article className="info-card">
             <Eyebrow>Local guidance</Eyebrow>
             <h2>VA loan guidance across Greater Orlando</h2>
-            <p>Dennis works from Lake Mary and serves veterans, active-duty service members, and eligible military families throughout the Greater Orlando area.</p>
-            <ul className="check-list">{page.local_service_areas.map((area) => <li key={area}>{area}</li>)}</ul>
+            <p>{page.area_intro}</p>
+            <p>{page.area_comparison}</p>
+            <h3>County property tax estimators</h3>
+            <ul className="va-resource-links">{page.county_estimators.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
           </article>
           <article className="info-card">
             <Eyebrow>Know your sources</Eyebrow>

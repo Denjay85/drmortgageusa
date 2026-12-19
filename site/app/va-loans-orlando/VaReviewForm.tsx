@@ -3,9 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { submitLead } from "../lead-client";
 
-export default function VaReviewForm({ heading, description }: { heading: string; description: string }) {
+export default function VaReviewForm({ heading, description, purchaseLabel }: {
+  heading: string; description: string; purchaseLabel: string;
+}) {
   const pending = useRef(false);
   const success = useRef<HTMLDivElement>(null);
+  const errorMessage = useRef<HTMLParagraphElement>(null);
   const [sent, setSent] = useState(false);
   const [preview, setPreview] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -14,6 +17,11 @@ export default function VaReviewForm({ heading, description }: { heading: string
   useEffect(() => {
     if (sent) success.current?.focus();
   }, [sent]);
+
+  useEffect(() => {
+    // Disabling submit can drop keyboard focus. Don't interrupt a buyer who moved on.
+    if (error && document.activeElement === document.body) errorMessage.current?.focus();
+  }, [error]);
 
   return (
     <div className="form-card va-review-card anchor-target" id="request-review" tabIndex={-1} aria-labelledby="review-heading">
@@ -40,6 +48,7 @@ export default function VaReviewForm({ heading, description }: { heading: string
               email: String(form.get("email") || ""),
               phone: String(form.get("phone") || ""),
               timeline: String(form.get("timeline") || ""),
+              ...(form.has("propertyType") ? { propertyType: "single-family" } : {}),
               source: "service-page-va-loans-orlando",
               segment: "veteran",
               emailConsent: form.get("emailConsent") === "on",
@@ -70,12 +79,13 @@ export default function VaReviewForm({ heading, description }: { heading: string
               <option value="6+ months">6+ months</option>
             </select></label>
           </div>
+          <label className="checkbox-field"><input type="checkbox" name="propertyType" value="single-family" /><span>{purchaseLabel}</span></label>
           <input type="hidden" name="source" value="service-page-va-loans-orlando" />
           <input type="hidden" name="segment" value="veteran" />
           <label className="checkbox-field"><input type="checkbox" name="emailConsent" required /><span>I agree to receive a reply by email about this request and acknowledge the <a href="/privacy">Privacy Policy</a>.</span></label>
           <label className="checkbox-field"><input type="checkbox" name="callConsent" /><span>Optional: Dennis may call me about this request.</span></label>
           <label className="checkbox-field"><input type="checkbox" name="smsConsent" /><span>Optional: Dennis may text me about this request. Message and data rates may apply. Reply STOP to opt out.</span></label>
-          {error ? <p className="form-error" role="alert">{error}</p> : null}
+          {error ? <p className="form-error" role="alert" tabIndex={-1} ref={errorMessage}>{error}</p> : null}
           <button className="button button-gold" type="submit" disabled={submitting}>{submitting ? "Sending..." : "Request my VA review"}</button>
           <p className="form-note">This requests a conversation, not a loan approval or completed application. Consent is not a condition of obtaining services. You can also <a href="tel:+18503468514">call 850-346-8514</a>.</p>
         </form>

@@ -25,6 +25,7 @@ RELATED_GUIDES = {
         ('Self-employed borrower documentation checklist', '/blog/florida-self-employed-borrower-documentation-checklist'),
     ],
     'first-time-homebuyer-orlando': [
+        ('Buying your first single-family home with a VA loan', '/va-loans-orlando'),
         ('Florida first-time homebuyer guide', '/blog/first-time-homebuyer-florida-2026'),
         ('Why preapproval is not the same as your buying budget', '/blog/why-preapproval-amount-not-real-homebuying-budget'),
         ('How seller concessions work in Florida', '/blog/how-seller-concessions-work-florida'),
@@ -60,7 +61,10 @@ HOME1ST_SAME_AS = [
 ]
 
 GREATER_ORLANDO_AREAS = [
+    {"@type": "Place", "name": "Greater Orlando"},
     {"@type": "City", "name": "Orlando"},
+    {"@type": "Place", "name": "Lake Nona"},
+    {"@type": "City", "name": "Kissimmee"},
     {"@type": "City", "name": "Lake Mary"},
     {"@type": "City", "name": "Winter Park"},
     {"@type": "City", "name": "Sanford"},
@@ -75,12 +79,13 @@ PAGES = [
     {
         "slug": "va-loans-orlando",
         "title": "VA Loans Orlando | Navy Veteran Dennis Ross",
-        "description": "Greater Orlando VA loan guidance from Navy veteran Dennis Ross, NMLS 2018381. Review eligibility, COE, zero-down options, and local payment planning.",
+        "description": "Buying a single-family home in Greater Orlando with a VA loan? Dennis Ross, NMLS 2018381, can help you compare payments, repairs and seller credits before you offer.",
         "eyebrow": "Orlando VA Loan Help",
         "hero_title": "VA Loans in Orlando Without the Confusion",
-        "hero_lead": "Dennis Ross is a Navy veteran and Florida mortgage broker who helps Orlando-area veterans use the benefit they already earned with clear numbers and straight answers.",
-        "form_heading": "Get your Orlando VA game plan",
-        "form_text": "Tell me where you are in the process and I will map out your next best move.",
+        "hero_lead": "Buying a single-family home in Greater Orlando with a VA loan? I’m Dennis Ross. Before you make an offer, let’s look at the monthly payment, the cash you’ll need and any repairs that could affect closing.",
+        "form_heading": "Talk to Dennis before you make an offer",
+        "form_text": "Still looking? We can start with your budget. Found a house? We can walk through the offer together.",
+        "purchase_label": "I’m buying a single-family home in Greater Orlando with a VA loan. (Optional)",
         "segment": "veteran",
         "source": "service-page-va-loans-orlando",
         "primary_cta": ("Start My VA Review", "#request-review"),
@@ -99,13 +104,15 @@ PAGES = [
                 ],
             },
             {
-                "title": "What Orlando buyers need to think about",
-                "body": "The Orlando market is not just about rate. Property taxes, insurance, HOA fees, condo eligibility, and seller expectations all affect what feels affordable and what gets approved.",
+                "title": "Four questions to ask at the showing",
+                "anchor": "va-showing-checklist",
+                "review_link": "Talk through this house with Dennis",
+                "body": "Say you’ve found a house you like, but the roof is older and the seller is offering a credit. Before you decide what to offer, ask:",
                 "items": [
-                    "Condos may need warrantability review before a VA loan works cleanly",
-                    "HOA dues and insurance can change the real payment fast",
-                    "Seller negotiations still matter even with a great VA benefit",
-                    "A strong pre-approval letter helps veterans compete with conventional offers",
+                    "When was the roof last repaired? Ask your agent for records and an inspector about its condition.",
+                    "What would insurance cost on this house? Ask an insurer for a quote and any coverage conditions.",
+                    "Are there signs of termite damage? Ask for any inspection reports, treatment records and repair invoices.",
+                    "What will the seller fix before closing, and what credit are they offering separately? Let’s compare the timing and cash needed for each option.",
                 ],
             },
         ],
@@ -116,12 +123,12 @@ PAGES = [
         ],
         "trust_heading": "Why veterans trust Dennis",
         "cta_text": "Bring your service history, homebuying timeline, and target payment. Dennis can help identify the documents and VA-loan questions to resolve before you make an offer.",
-        "local_service_areas": [
-            "Orlando and nearby Orange County communities",
-            "Lake Mary and Sanford",
-            "Winter Park and Altamonte Springs",
-            "Oviedo and eastern Seminole County",
-            "Greater Orlando and Central Florida, with mortgage licensing across Florida",
+        "area_intro": "I’m based in Lake Mary and help single-family homebuyers throughout Greater Orlando. If you’re choosing between a house in Kissimmee and one in Orlando’s Lake Nona community, the same price can mean two different monthly payments.",
+        "area_comparison": "Start with a property tax estimate for each address. Use the county where the home is located, then compare insurance quotes and any HOA dues. Bring both listings and I’ll walk through the numbers with you.",
+        "county_estimators": [
+            ("Orange County: Orlando, Lake Nona and Winter Park", "https://taxestimator.ocpafl.org/Search.aspx"),
+            ("Osceola County: Kissimmee", "https://search.property-appraiser.org/TaxEstimator"),
+            ("Seminole County: Lake Mary, Sanford, Altamonte Springs and Oviedo", "https://taxestimator.scpafl.org/"),
         ],
         "official_resources": [
             ("VA home-loan eligibility and Certificate of Eligibility", "https://www.va.gov/housing-assistance/home-loans/eligibility/"),
@@ -140,8 +147,8 @@ PAGES = [
         ],
         "faqs": [
             ("Can I get a VA loan in Orlando with no down payment?", "Yes, if you are eligible and qualify with the lender. Many Orlando buyers use VA financing with zero down, but the payment still has to work with taxes, insurance, and HOA costs."),
-            ("How do I start a VA pre-approval review?", "Start by sharing your timeline, income picture, and property goal. The review depends on document readiness, income complexity, credit, and the property."),
-            ("Do VA loans work for condos in Orlando?", "Sometimes. The condo has to meet approval requirements, and some buildings create financing issues. It is smart to check this before you get deep into a deal."),
+            ("Does a VA appraisal replace a home inspection?", "No. The appraiser estimates the home’s value and checks VA minimum property requirements. A separate home inspection can help you spot defects. If the roof or another repair concerns you, ask your agent about inspection deadlines before you sign."),
+            ("How do I start a VA pre-approval review for my first home?", "Start with your timeline, a comfortable monthly payment and the cash you want to keep in reserve. If you’re comparing houses in Winter Park and Sanford, bring the listings so we can compare taxes, insurance and any HOA dues for each home."),
             ("Can I use a VA loan more than once?", "Yes. Repeat use is possible, but entitlement and current loan status matter. Dennis can review whether you have full entitlement or need a more strategic structure."),
         ],
     },
@@ -208,13 +215,14 @@ PAGES = [
     },
     {
         "slug": "first-time-homebuyer-orlando",
+        "schema_area_served": GREATER_ORLANDO_AREAS,
         "title": "First-Time Homebuyer Orlando | Loans and DPA",
         "description": "First-time homebuyer help in Orlando with low-down-payment loans, DPA guidance, and realistic payment planning. Speak with Dennis Ross at Dr.MortgageUSA.",
         "eyebrow": "First-time homebuyers",
         "scene": "palm",
         "hero_title": "Buying your first home in Orlando.",
         "accent": "Orlando.",
-        "hero_lead": "Let’s compare your monthly payment, cash to close and down payment options before you make an offer.",
+        "hero_lead": "I’m Dennis Ross, a Florida mortgage broker with Home1st Lending, LLC. Buying your first single-family home in Greater Orlando? Let’s compare monthly payments, cash to close and down payment options before you make an offer.",
         "schema_service_name": "First-Time Homebuyer Help for Orlando Buyers Who Want Clear Numbers",
         "schema_service_type": "First-Time Homebuyer Help for Orlando Buyers Who Want Clear Numbers",
         "breadcrumb_name": "First-Time Homebuyer Help for Orlando Buyers Who Want Clear Numbers",
@@ -254,7 +262,7 @@ PAGES = [
             ("After you submit", "Dennis reviews your scenario and follows up with the cleanest next step, not a generic application push."),
         ],
         "trust_heading": "Why buyers trust Dennis",
-        "cta_text": "Start with a realistic payment, cash-to-close target, and timeline. Dennis can compare first-home loan and assistance paths before you begin serious home shopping.",
+        "cta_text": "Comparing your first home in Kissimmee with one in Lake Nona? Bring both listings. I’ll help you compare estimated payments and cash to close for each address, anywhere in Greater Orlando.",
         "process_points": [
             ("1", "Set the comfort budget", "We start with a payment that fits life, not just lender max."),
             ("2", "Choose the loan lane", "FHA, conventional, VA, and assistance options get narrowed based on your actual file."),
@@ -395,6 +403,22 @@ PAGES = [
 def render_list(items: list[str], class_name: str) -> str:
     rendered = "".join(f"<li>{html.escape(item)}</li>" for item in items)
     return f'<ul class="{class_name}">{rendered}</ul>'
+
+
+def render_service_section(section: dict) -> str:
+    target = ''
+    review = ''
+    if section.get('anchor'):
+        target = f' id="{html.escape(section["anchor"])}" tabindex="-1"'
+    if section.get('review_link'):
+        review = f'<a href="#request-review">{html.escape(section["review_link"])}</a>'
+    return f"""
+        <article class="section-card"{target}>
+          <h2>{html.escape(section['title'])}</h2>
+          <p>{html.escape(section['body'])}</p>
+          {render_list(section['items'], 'checklist')}{review}
+        </article>
+        """
 
 
 def render_link_list(items: list[tuple[str, str]], class_name: str) -> str:
@@ -563,19 +587,16 @@ def render_page(page: dict) -> str:
         active_class = ' class="active"' if href == "/" + page["slug"] else ""
         quicklink_parts.append(f'<a href="{href}"{active_class}>{label}</a>')
     quicklinks = "".join(quicklink_parts)
-    sections = "".join(
-        f"""
-        <article class="section-card">
-          <h2>{html.escape(section['title'])}</h2>
-          <p>{html.escape(section['body'])}</p>
-          {render_list(section['items'], 'checklist')}
-        </article>
-        """
-        for section in page["sections"]
-    )
+    sections = "".join(render_service_section(section) for section in page["sections"])
     faq_cards = render_cards(page["faqs"], "faq-item")
     trust_cards = render_cards(page["trust_points"], "trust-card")
     process_cards = render_process(page["process_points"])
+    purchase_field = ''
+    if page.get("purchase_label"):
+        purchase_field = (
+            '<label class="checkbox-field"><input type="checkbox" name="propertyType" value="single-family">'
+            f'<span>{html.escape(page["purchase_label"])}</span></label>\n              '
+        )
     stat_cards = "".join(
         f'<div class="stat"><strong>{html.escape(stat)}</strong><span>{html.escape(text)}</span></div>'
         for stat, text in page["hero_stats"]
@@ -592,14 +613,16 @@ def render_page(page: dict) -> str:
         </article>
       </section>
 """
-    if page.get("local_service_areas") and page.get("official_resources"):
+    if page.get("county_estimators") and page.get("official_resources"):
         authority_section = f"""
       <section class="section" id="greater-orlando-va-service-area">
         <div class="section-grid">
           <article class="section-card">
             <h2>VA loan guidance across Greater Orlando</h2>
-            <p>Dennis works from Lake Mary and serves veterans, active-duty service members, and eligible military families throughout the Greater Orlando area.</p>
-            {render_list(page['local_service_areas'], 'detail-list')}
+            <p>{html.escape(page['area_intro'])}</p>
+            <p>{html.escape(page['area_comparison'])}</p>
+            <h3>County property tax estimators</h3>
+            {render_link_list(page['county_estimators'], 'detail-list')}
           </article>
           <article class="section-card">
             <h2>Official VA and licensing sources</h2>
@@ -618,7 +641,7 @@ def render_page(page: dict) -> str:
           <ul class="detail-list">
             <li><a href="/blog/va-loan-credit-score-requirements-florida-2026">VA loan credit score requirements in Florida</a></li>
             <li><a href="/blog/va-termite-inspection-requirements-florida-2026">VA termite inspection requirements in Florida</a></li>
-            <li><a href="/blog/va-approved-condos-florida-check-project">How to check a Florida condo for VA financing</a></li>
+            <li><a href="/blog/va-appraisal-repairs-florida-2026">VA appraisal repairs and closing timelines in Florida</a></li>
             <li><a href="/blog/va-loan-occupancy-requirements-florida-2026">VA occupancy requirements and common exceptions</a></li>
             <li><a href="/blog/va-loan-seller-concessions-florida">VA seller concessions for Florida homebuyers</a></li>
             <li><a href="/blog/va-minimum-property-requirements-florida-2026">VA minimum property requirements in Florida</a></li>
@@ -722,7 +745,7 @@ def render_page(page: dict) -> str:
                   <option value="6+ months">6+ months</option>
                 </select></label>
               </div>
-              <input type="hidden" name="segment" value="{html.escape(page['segment'])}">
+              {purchase_field}<input type="hidden" name="segment" value="{html.escape(page['segment'])}">
               <input type="hidden" name="source" value="{html.escape(page['source'])}">
               <label class="checkbox-field"><input type="checkbox" name="emailConsent" required><span>I agree to receive a reply by email about this request and acknowledge the <a href="/privacy">Privacy Policy</a>.</span></label>
               <label class="checkbox-field"><input type="checkbox" name="callConsent"><span>Optional: Dennis may call me about this request.</span></label>
