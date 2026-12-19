@@ -53,7 +53,7 @@ export default function HomeInteractions() {
               ? "Unchanged"
               : (bp > 0 ? "+" : "−") + Math.abs(bp) + (Math.abs(bp) === 1 ? " bp" : " bps");
           } else {
-            move.textContent = "—";
+            move.textContent = "N/A";
           }
           row.append(label, rate, move);
           return row;
