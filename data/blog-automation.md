@@ -120,6 +120,14 @@ If a prior run staged a complete draft but failed before publication:
 81. ✅ Refinance break-even in Florida, how to compare closing costs and time in the home (published and live-verified 2026-12-11)
 82. ✅ Orlando condo dues vs reserves, what the budget can tell a buyer before the offer (published and live-verified 2026-12-14)
 83. ✅ Buying an Orlando resale home with leased solar panels, documents to collect before underwriting (published and live-verified 2026-12-17)
+84. [ ] Flood insurance for Orlando homebuyers, how to verify the address and budget for a separate policy (pending live verification)
+85. [ ] Appraisal waiver vs home inspection for Orlando resale buyers, what value acceptance does not tell you
+86. [ ] Escrow waiver on a Florida mortgage, comparing direct tax and insurance bills with escrow
+87. [ ] Orlando townhome listings and condo ownership, what to verify before underwriting
+88. [ ] Keeping your old Florida home as a rental, what market rent documentation your new lender may need
+89. [ ] Inheriting a Florida home with a mortgage, what to gather before calling the servicer
+
+Queue extension December 22, 2026: prior 83 topics exhausted. The current site inventory, December 22 Scout resale-offer context, Scribe borrower questions and the content calendar informed these gaps. Research anchors and distinctions are in the matching flood insurance proof; future posts require fresh primary-source verification.
 
 Queue extension November 20, 2026: prior 77 topics exhausted. November 20 Scout/Scribe and the content calendar informed the payment reconciliation and refinance decision angles. Other topics fill bounded gaps in the current archive; future drafts require their own primary-source checks.
 
