@@ -121,7 +121,7 @@ If a prior run staged a complete draft but failed before publication:
 82. ✅ Orlando condo dues vs reserves, what the budget can tell a buyer before the offer (published and live-verified 2026-12-14)
 83. ✅ Buying an Orlando resale home with leased solar panels, documents to collect before underwriting (published and live-verified 2026-12-17)
 84. ✅ Flood insurance for Orlando homebuyers, how to verify the address and budget for a separate policy (published and live-verified 2026-12-22)
-85. [ ] Appraisal waiver vs home inspection for Orlando resale buyers, what value acceptance does not tell you
+85. ✅ Appraisal waiver vs home inspection for Orlando resale buyers, what value acceptance does not tell you (published and live-verified 2026-12-26)
 86. [ ] Escrow waiver on a Florida mortgage, comparing direct tax and insurance bills with escrow
 87. [ ] Orlando townhome listings and condo ownership, what to verify before underwriting
 88. [ ] Keeping your old Florida home as a rental, what market rent documentation your new lender may need
